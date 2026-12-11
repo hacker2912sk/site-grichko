@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Новогодний зимний бейдж">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#17264B"/>
+      <stop offset="1" stop-color="#080F2D"/>
+    </linearGradient>
+    <linearGradient id="ice" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".48" stop-color="#BDEBFF"/>
+      <stop offset="1" stop-color="#58B8F4"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#36BDF4"/>
+      <stop offset="1" stop-color="#1762C9"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF5264"/>
+      <stop offset="1" stop-color="#D8173D"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="128" height="128" rx="26" fill="url(#bg)"/>
+
+  <!-- Snowflake outline and arms -->
+  <g stroke="#0753A9" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M64 42 V111 M34 59 L94 94 M34 94 L94 59"/>
+    <path d="M64 54 L54 46 M64 54 L74 46 M64 99 L54 107 M64 99 L74 107"/>
+    <path d="M43 64 L29 62 M43 64 L38 50 M85 89 L99 91 M85 89 L90 103"/>
+    <path d="M43 89 L29 91 M43 89 L38 103 M85 64 L99 62 M85 64 L90 50"/>
+  </g>
+  <g stroke="url(#ice)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M64 42 V111 M34 59 L94 94 M34 94 L94 59"/>
+    <path d="M64 54 L54 46 M64 54 L74 46 M64 99 L54 107 M64 99 L74 107"/>
+    <path d="M43 64 L29 62 M43 64 L38 50 M85 89 L99 91 M85 89 L90 103"/>
+    <path d="M43 89 L29 91 M43 89 L38 103 M85 64 L99 62 M85 64 L90 50"/>
+  </g>
+
+  <!-- Santa hat -->
+  <path d="M36 42 C47 20 73 15 96 25 C88 28 84 35 87 48 C72 39 55 37 36 42Z"
+        fill="url(#red)" stroke="#101A3A" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M34 41 C49 34 71 36 89 48 C93 51 91 58 85 59 C68 49 50 47 35 52 C28 54 26 46 34 41Z"
+        fill="#F7FBFF" stroke="#101A3A" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="97" cy="26" r="8" fill="#FFFFFF" stroke="#101A3A" stroke-width="3"/>
+  <path d="M43 39 C56 30 73 29 84 34" fill="none" stroke="#FF8790" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
+
+  <!-- Snow and sparkles -->
+  <g fill="#FFFFFF">
+    <path d="M19 19 L21 26 L28 28 L21 30 L19 37 L17 30 L10 28 L17 26Z"/>
+    <path d="M108 82 L110 88 L116 90 L110 92 L108 98 L106 92 L100 90 L106 88Z"/>
+    <circle cx="17" cy="75" r="2.5"/><circle cx="107" cy="111" r="2.5"/>
+  </g>
+  <circle cx="17" cy="75" r="1.2" fill="#8CE7FF"/>
+  <circle cx="107" cy="111" r="1.2" fill="#8CE7FF"/>
+</svg>

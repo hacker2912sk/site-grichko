@@ -176,11 +176,15 @@
     Object.keys(vars).forEach(function(k){ root.style.setProperty(k, vars[k]); });
   }
 
-  var activeThemeId = get('isr-theme-id') || (Date.now() < new Date(2026, 10, 3).getTime() ? 'halloween' : 'light');
+  /* Сезоны ивентов — те же, что на главной (index.html): «Хэллоуин» 7 окт – 10 ноя, «Новый год» 1 дек – 5 янв, каждый год */
+  var _d = new Date(), _m = _d.getMonth() + 1, _day = _d.getDate();
+  var eventNow = (_m === 12 || (_m === 1 && _day <= 5)) ? 'newyear'
+    : ((_m === 10 && _day >= 7) || (_m === 11 && _day <= 10)) ? 'halloween' : null;
+  var activeThemeId = get('isr-theme-id') || eventNow || 'light';
 
   function applyByActiveId(themesMap){
-    /* Ивентовая тема «Хэллоуин» целиком живёт в css/halloween.css */
-    if (activeThemeId === 'halloween') { document.documentElement.setAttribute('data-theme', 'halloween'); return true; }
+    /* Ивентовые темы целиком живут в css/halloween.css и css/newyear.css */
+    if (activeThemeId === 'halloween' || activeThemeId === 'newyear') { document.documentElement.setAttribute('data-theme', activeThemeId); return true; }
     if (activeThemeId.indexOf('saved:') === 0) {
       var name = activeThemeId.replace('saved:', '');
       var saved = getJSON('isr-saved-themes', []);
@@ -228,6 +232,7 @@
 })();
 </script>
 <link rel="stylesheet" href="/css/halloween.css">
+<link rel="stylesheet" href="/css/newyear.css">
 </head>
 <body>
 <div class="stripe"></div>

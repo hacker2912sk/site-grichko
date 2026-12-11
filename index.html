@@ -26,6 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Oswald:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/halloween.css">
+<link rel="stylesheet" href="/css/newyear.css">
 <style>
 :root {
   --paper: #F3F0E6;
@@ -1356,6 +1357,43 @@ button.pf-bd { cursor:pointer; } button.pf-bd:hover { border-color:var(--yellow)
 .pf-link { padding:0; border:0; background:transparent; color:var(--yellow-deep); font:inherit; font-weight:600; text-decoration:underline; cursor:pointer; }
 @media (max-width:760px) { .pf-rules-grid { grid-template-columns:1fr; } .pf-rules > summary, .pf-rules-body { padding-left:16px; padding-right:16px; } }
 
+
+/* ================= Конструктор кейсов (админ-панель, разработчик и президент) ================= */
+#stfCases .cb-top { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:14px; }
+#stfCases .cb-top .grow { flex:1 1 200px; }
+.cb-wrap { display:grid; grid-template-columns:minmax(210px, 270px) 1fr; gap:18px; align-items:start; }
+@media (max-width:820px) { .cb-wrap { grid-template-columns:1fr; } }
+.cb-list { display:flex; flex-direction:column; gap:8px; }
+.cb-item { display:flex; align-items:center; gap:10px; width:100%; padding:10px 12px; text-align:left; font:inherit; color:var(--ink); background:var(--paper-2); border:1px solid var(--line); cursor:pointer; border-radius:var(--radius); }
+.cb-item:hover { border-color:var(--yellow-deep); }
+.cb-item.on { border-color:var(--yellow); box-shadow:inset 3px 0 0 var(--yellow); }
+.cb-item .em { font-size:24px; line-height:1; width:30px; text-align:center; flex-shrink:0; }
+.cb-item .em img { width:30px; height:30px; object-fit:contain; display:block; }
+.cb-item .tx { flex:1; min-width:0; }
+.cb-item .tx b { display:block; font:700 13px/1.25 'Oswald',sans-serif; letter-spacing:.03em; text-transform:uppercase; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.cb-item .tx small { color:var(--ink-soft); font-size:11px; }
+.cb-item.off { opacity:.55; }
+.cb-ed { border:1px solid var(--line); border-radius:var(--radius); padding:16px; background:color-mix(in srgb, var(--paper-2) 60%, transparent); }
+.cb-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:12px; }
+.cb-f { display:flex; flex-direction:column; gap:5px; min-width:0; }
+.cb-f > span { font:700 10.5px 'Space Mono',monospace; letter-spacing:.07em; text-transform:uppercase; color:var(--ink-soft); }
+.cb-f .input-text { width:100%; box-sizing:border-box; }
+.cb-f.wide { grid-column:1 / -1; }
+.cb-chk { display:flex; align-items:center; gap:8px; font-size:13px; cursor:pointer; }
+.cb-pre { display:flex; gap:14px; align-items:center; padding:12px; margin:14px 0; border:1px dashed var(--line-strong); border-radius:var(--radius); }
+.cb-pre .pic { width:84px; height:84px; display:grid; place-items:center; font-size:46px; flex-shrink:0; background:radial-gradient(circle at 50% 70%, color-mix(in srgb, var(--yellow) 30%, transparent), transparent 70%); }
+.cb-pre .pic img { width:100%; height:100%; object-fit:contain; }
+.cb-pre .tt { font:800 14px 'Unbounded',sans-serif; text-transform:uppercase; }
+.cb-pre .ds { font-size:12px; color:var(--ink-soft); margin-top:3px; }
+.cb-dt { width:100%; border-collapse:collapse; font-size:13px; margin-top:6px; }
+.cb-dt th { padding:6px 6px; text-align:left; font:700 10.5px 'Oswald',sans-serif; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-soft); border-bottom:2px solid var(--line-strong); }
+.cb-dt td { padding:5px 6px; border-bottom:1px solid var(--line); vertical-align:middle; }
+.cb-dt .input-text { width:100%; min-width:70px; box-sizing:border-box; padding:7px 8px; }
+.cb-dt .num { width:96px; }
+.cb-sum { margin-top:12px; padding:11px 14px; border-left:4px solid var(--yellow); background:color-mix(in srgb, var(--yellow) 9%, transparent); font-size:13px; line-height:1.55; }
+.cb-sum b.bad { color:var(--bad, #d9483b); } .cb-sum b.ok { color:#2f9e5e; }
+.cb-err { margin:12px 0; padding:11px 14px; border:1px solid #d9483b; color:#d9483b; font-size:13px; line-height:1.5; white-space:pre-line; }
+.cb-json { width:100%; min-height:260px; box-sizing:border-box; font:12px/1.5 'Space Mono',monospace; }
 </style>
 </head>
 <body>
@@ -1876,6 +1914,7 @@ button.pf-bd { cursor:pointer; } button.pf-bd:hover { border-color:var(--yellow)
             <button type="button" data-tab="review" id="stfRevTab">Проверка</button>
             <button type="button" data-tab="reports" id="stfRepTab">Жалобы</button>
             <button type="button" data-tab="logs">Логи</button>
+            <button type="button" data-tab="cases" id="stfCasesTab" hidden>Конструктор кейсов</button>
           </div>
           <div id="stfUsers">
             <div class="stf-row"><input class="input-text grow" id="stfId" placeholder="Discord ID пользователя (17–19 цифр)" inputmode="numeric" maxlength="25" autocomplete="off"><button class="btn-outline" id="stfFind" type="button">Найти</button></div>
@@ -1890,6 +1929,7 @@ button.pf-bd { cursor:pointer; } button.pf-bd:hover { border-color:var(--yellow)
           <div id="stfReview" hidden></div>
           <div id="stfReports" hidden></div>
           <div id="stfLogs" hidden></div>
+          <div id="stfCases" hidden></div>
         </div>
       </div>
     </div>
@@ -2094,7 +2134,7 @@ button.pf-bd { cursor:pointer; } button.pf-bd:hover { border-color:var(--yellow)
           <button class="seg-btn" data-value="off">Выключена</button>
         </div>
         <div id="graveyardSetting" style="display:none;">
-          <div class="sg-label" style="margin-top:16px;">Хэллоуин: кладбище и тыквы внизу</div>
+          <div class="sg-label" id="graveyardLabel" style="margin-top:16px;">Хэллоуин: кладбище и тыквы внизу</div>
           <div class="seg-group" id="graveyardGroup">
             <button class="seg-btn active" data-value="on">Показать</button>
             <button class="seg-btn" data-value="off">Скрыть</button>
@@ -2398,6 +2438,9 @@ const BUILT_IN_THEMES = [
      JS только ставит html[data-theme="halloween"]. preview — цвета для плитки в настройках. */
   { id:'halloween', name:'Хэллоуин 🎃', cssTheme:true, event:true, font:"'IBM Plex Sans', sans-serif", stripe:'on',
     preview:{ paper:'#140A1E', accent:'#FF7A00', ink:'#F4E9D8' } },
+  /* Ивентовая тема «Новый год»: цвета и декор лежат в css/newyear.css (cssTheme:true). Сезон: 1 декабря – 5 января. */
+  { id:'newyear', name:'Новый год 🎄', cssTheme:true, event:true, font:"'IBM Plex Sans', sans-serif", stripe:'on',
+    preview:{ paper:'#0A1626', accent:'#FF4D5A', ink:'#EAF3FF' } },
   { id:'bloody',    name:'Кровь',  font:"'Oswald', sans-serif", stripe:'on', vars:{ '--paper':'#220707','--paper-2':'#610000','--ink':'#8f0000','--ink-soft':'#ff5757','--yellow':'#ff2e2e','--yellow-deep':'#ff0000','--steel':'#570000','--steel-2':'#940000','--line':'#970c0c','--line-strong':'#a80000','--steel-text':'#ff3d3d','--steel-text-dim':'#ff0000' }},
 ];
 
@@ -2433,11 +2476,11 @@ const THEME_CODE_FONTS = [
 let EXTRA_THEMES = [];
 function allBuiltInThemes(){
   const all = BUILT_IN_THEMES.concat(EXTRA_THEMES);
-  /* В сезон Хэллоуина тема идёт первой, вне сезона остаётся на своём месте в массиве. */
-  if(HALLOWEEN_ACTIVE){
-    const i = all.findIndex(t=>t.id===HALLOWEEN_ID);
+  /* В сезон ивента его тема идёт первой, вне сезона остаётся на своём месте в массиве. */
+  [HALLOWEEN_ACTIVE && HALLOWEEN_ID, NEWYEAR_ACTIVE && NEWYEAR_ID].filter(Boolean).forEach(id=>{
+    const i = all.findIndex(t=>t.id===id);
     if(i > 0) all.unshift(all.splice(i,1)[0]);
-  }
+  });
   return all;
 }
 
@@ -2498,23 +2541,44 @@ function loadExtraThemes(){
     .catch(()=>{ /* файла нет или он битый — молча остаёмся только со встроенными темами */ });
 }
 
-/* Ивент «Хэллоуин»: каждый год с 7 октября по 10 ноября включительно.
-   В сезон тема стоит ПЕРВОЙ в списке и включается по умолчанию. Вне сезона она возвращается
-   на своё обычное место в списке и сама больше не включается (если её не включили вручную). */
+/* Ивенты. Каждая ивентовая тема живёт в своём css-файле (css/halloween.css, css/newyear.css) и включается
+   атрибутом html[data-theme]. В сезон тема стоит ПЕРВОЙ в списке и включается по умолчанию. Вне сезона она
+   возвращается на своё обычное место в списке и сама больше не включается (если её не включили вручную).
+     «Хэллоуин»  — каждый год с 7 октября по 10 ноября включительно;
+     «Новый год» — каждый год с 1 декабря по 5 января включительно (сезон переходит через границу года). */
 const HALLOWEEN_ID = 'halloween';
 const HALLOWEEN_FROM = { month: 10, day: 7 };   // 7 октября
 const HALLOWEEN_TO   = { month: 11, day: 10 };  // 10 ноября (включительно)
-function isHalloweenSeason(d = new Date()){
+const NEWYEAR_ID = 'newyear';
+const NEWYEAR_FROM = { month: 12, day: 1 };     // 1 декабря
+const NEWYEAR_TO   = { month: 1,  day: 5 };     // 5 января (включительно)
+const EVENT_IDS = [HALLOWEEN_ID, NEWYEAR_ID];
+const isEventId = v => EVENT_IDS.includes(v);
+function inSeason(from, to, d = new Date()){
   const m = d.getMonth() + 1, day = d.getDate();
-  const afterStart = m > HALLOWEEN_FROM.month || (m === HALLOWEEN_FROM.month && day >= HALLOWEEN_FROM.day);
-  const beforeEnd  = m < HALLOWEEN_TO.month   || (m === HALLOWEEN_TO.month   && day <= HALLOWEEN_TO.day);
-  return afterStart && beforeEnd;
+  const afterStart = m > from.month || (m === from.month && day >= from.day);
+  const beforeEnd  = m < to.month   || (m === to.month   && day <= to.day);
+  return from.month <= to.month ? (afterStart && beforeEnd) : (afterStart || beforeEnd);   // from > to: сезон через Новый год
 }
+function isHalloweenSeason(d = new Date()){ return inSeason(HALLOWEEN_FROM, HALLOWEEN_TO, d); }
+function isNewYearSeason(d = new Date()){ return inSeason(NEWYEAR_FROM, NEWYEAR_TO, d); }
 const HALLOWEEN_ACTIVE = isHalloweenSeason();
+const NEWYEAR_ACTIVE = isNewYearSeason();
+const ACTIVE_EVENT = HALLOWEEN_ACTIVE ? HALLOWEEN_ID : (NEWYEAR_ACTIVE ? NEWYEAR_ID : null);
 const HALLOWEEN_SEEN_KEY = 'isr-event-halloween-' + new Date().getFullYear();
+/* Сезон Нового года делится между двумя календарными годами: в январе ключ — прошлого года, чтобы за сезон тема включилась один раз */
+const NEWYEAR_SEEN_KEY = 'isr-event-newyear-' + (new Date().getMonth() === 0 ? new Date().getFullYear() - 1 : new Date().getFullYear());
 const HAD_STORED_THEME = sGet('isr-theme-id') !== null;
 
-let activeThemeId = sGet('isr-theme-id') || (HALLOWEEN_ACTIVE ? HALLOWEEN_ID : 'light');
+/* Какой ивентовый декор сейчас на странице (data-theme у <html>) и вспомогательные преобразования для сохранённых тем и кодов */
+function currentEvent(){ const v = document.documentElement.getAttribute('data-theme'); return isEventId(v) ? v : null; }
+const evFromStored = v => v === '1' ? HALLOWEEN_ID : (isEventId(v) ? v : null);   // '1' — старое значение: тогда был только Хэллоуин
+const savedEv = th => (th && th.ev && isEventId(th.ev)) ? th.ev : (th && th.hw ? HALLOWEEN_ID : null);
+/* Кому принадлежит пометка «ивент включён автоматически»: хранится id ивента, старый флаг isr-halloween-auto='1' = Хэллоуин */
+const autoEventOf = () => sGet('isr-event-auto') && isEventId(sGet('isr-event-auto')) ? sGet('isr-event-auto') : (sGet('isr-halloween-auto')==='1' ? HALLOWEEN_ID : null);
+const clearAutoEvent = () => { sSet('isr-event-auto','0'); sSet('isr-halloween-auto','0'); };
+
+let activeThemeId = sGet('isr-theme-id') || ACTIVE_EVENT || 'light';
 /* id темы из json/themesFILE, которая выбрана, но файл ещё не загрузился */
 let pendingExtraThemeId = null;
 let baseMode = sGet('isr-base-mode') || 'system';
@@ -2567,7 +2631,8 @@ function applyBuiltInTheme(id, opts={}){
     th.vars = readLiveThemeVars();
   } else {
     /* Тема из json/themesFILE с кодом, созданным при включённом Хэллоуине, тоже несёт декор. */
-    if(th.layout && th.layout.halloween) root.setAttribute('data-theme', HALLOWEEN_ID);
+    const lev = th.layout && th.layout.event;
+    if(lev) root.setAttribute('data-theme', lev);
     else root.removeAttribute('data-theme');
     applyVarsToDOM(th.vars);
   }
@@ -2576,7 +2641,7 @@ function applyBuiltInTheme(id, opts={}){
     pendingExtraThemeId = null;
     sSet('isr-theme-id', id);
     /* Любой осознанный выбор темы снимает пометку «Хэллоуин включён автоматически». */
-    if(!opts.keepAuto) sSet('isr-halloween-auto','0');
+    if(!opts.keepAuto) clearAutoEvent();
   }
   updatePresetUI();
   syncCustomEditorInputs(th.vars);
@@ -2603,7 +2668,7 @@ function applyBuiltInTheme(id, opts={}){
   if(isExtra){
     /* Кэш цветов официальной темы: при следующей загрузке страницы применяем их мгновенно,
        не дожидаясь json/themesFILE (нет вспышки светлой темы и нет сброса). */
-    sSetJSON('isr-extra-theme-cache', { id, vars: th.vars, font: th.font, hw: !!(th.layout && th.layout.halloween) });
+    sSetJSON('isr-extra-theme-cache', { id, vars: th.vars, font: th.font, ev: (th.layout && th.layout.event) || null });
   }
   if(isExtra && opts.applyExtras!==false){
     if(th.layout){
@@ -2611,7 +2676,7 @@ function applyBuiltInTheme(id, opts={}){
       layoutScale = th.layout.scale ?? 100;
       layoutStripe = th.layout.stripe || 'on';
       layoutNoise = th.layout.noise || 'on';
-      if(th.layout.halloween){ layoutGraveyard = th.layout.hwGraveyardOff ? 'off' : 'on'; sSet('isr-hw-graveyard', layoutGraveyard); }
+      if(th.layout.event){ layoutGraveyard = th.layout.hwGraveyardOff ? 'off' : 'on'; sSet('isr-hw-graveyard', layoutGraveyard); }
       sSet('isr-radius', layoutRadius);
       sSet('isr-scale', layoutScale);
       sSet('isr-stripe', layoutStripe);
@@ -2625,15 +2690,16 @@ function applyBuiltInTheme(id, opts={}){
   }
 }
 
-/* opts.hw — оставить хэллоуинский декор (паутина, мыши, кладбище) поверх своих цветов.
+/* opts.ev — id ивента ('halloween' / 'newyear' / null), чей декор оставить поверх своих цветов (старое opts.hw=true = Хэллоуин).
    Если не указано, наследуем текущее состояние: правишь тему, пока включён Хэллоуин —
    декор остаётся; правишь с другой темы — его нет. Цвета при этом берутся из инлайн-переменных
    (они сильнее css-темы), а декор — из css/halloween.css по data-theme="halloween". */
 function applyCustomTheme(vars, id='custom', opts={}){
   const root = document.documentElement;
-  const hw = (opts.hw !== undefined) ? !!opts.hw : (root.getAttribute('data-theme')===HALLOWEEN_ID);
-  if(hw) root.setAttribute('data-theme', HALLOWEEN_ID); else root.removeAttribute('data-theme');
-  if(id==='custom') sSet('isr-custom-hw', hw ? '1' : '0');
+  const ev = ('ev' in opts) ? (isEventId(opts.ev) ? opts.ev : null)
+           : (opts.hw !== undefined ? (opts.hw ? HALLOWEEN_ID : null) : currentEvent());
+  if(ev) root.setAttribute('data-theme', ev); else root.removeAttribute('data-theme');
+  if(id==='custom') sSet('isr-custom-hw', ev || '0');
   applyVarsToDOM(vars);
   customThemeVars = {...vars};
   activeThemeId = id;
@@ -2680,7 +2746,7 @@ function applySavedTheme(name){
     const saved = sGetJSON('isr-saved-themes', []);
     const th = saved.find(t=>t.name===name);
     if(!th) return;
-    applyCustomTheme(th.vars, 'saved:'+name, {hw:!!th.hw});
+    applyCustomTheme(th.vars, 'saved:'+name, {ev:savedEv(th)});
     if(th.font){
       if(sGet('isr-font-locked')!=='1') applyThemeFont(th.font);
     }
@@ -2720,29 +2786,35 @@ function initTheme(){
      темы не трогаем. Автоматически включённый Хэллоуин помечается флагом isr-halloween-auto.
      Вне сезона: если Хэллоуин остался включённым автоматически — возвращаем базовую тему;
      если пользователь выбрал его сам, он волен оставить. */
-  if(HALLOWEEN_ACTIVE){
-    if(!HAD_STORED_THEME){
-      sSet('isr-halloween-auto','1');
-      sSet(HALLOWEEN_SEEN_KEY,'1');
-    } else if(sGet(HALLOWEEN_SEEN_KEY)!=='1'){
-      sSet(HALLOWEEN_SEEN_KEY,'1');
-      if(activeThemeId==='light' || activeThemeId==='dark'){
-        activeThemeId = HALLOWEEN_ID;
-        sSet('isr-theme-id', HALLOWEEN_ID);
-        sSet('isr-halloween-auto','1');
-      }
-    }
-  } else if(activeThemeId===HALLOWEEN_ID && sGet('isr-halloween-auto')==='1'){
+  /* 1) Ивент, который включился автоматически, но его сезон закончился (или сменился другим ивентом), снимаем. */
+  const autoEv = autoEventOf();
+  if(isEventId(activeThemeId) && activeThemeId!==ACTIVE_EVENT && autoEv===activeThemeId){
     activeThemeId = resolveBaseMode();
     sSet('isr-theme-id', activeThemeId);
-    sSet('isr-halloween-auto','0');
+    clearAutoEvent();
+  }
+  /* 2) В сезон ивента: новым посетителям тема включается по умолчанию, а тем, кто сидит на стандартных
+        светлой/тёмной, один раз за сезон переключается на неё. */
+  if(ACTIVE_EVENT){
+    const seenKey = ACTIVE_EVENT===HALLOWEEN_ID ? HALLOWEEN_SEEN_KEY : NEWYEAR_SEEN_KEY;
+    if(!HAD_STORED_THEME){
+      sSet('isr-event-auto', ACTIVE_EVENT);
+      sSet(seenKey,'1');
+    } else if(sGet(seenKey)!=='1'){
+      sSet(seenKey,'1');
+      if(activeThemeId==='light' || activeThemeId==='dark'){
+        activeThemeId = ACTIVE_EVENT;
+        sSet('isr-theme-id', ACTIVE_EVENT);
+        sSet('isr-event-auto', ACTIVE_EVENT);
+      }
+    }
   }
   const saved = sGetJSON('isr-saved-themes',[]);
   if(activeThemeId && activeThemeId.startsWith('saved:')){
     const name = activeThemeId.replace('saved:','');
     const th = saved.find(t=>t.name===name);
     if(th){
-      applyCustomTheme(th.vars,'saved:'+name,{hw:!!th.hw});
+      applyCustomTheme(th.vars,'saved:'+name,{ev:savedEv(th)});
       if(th.font && sGet('isr-font-locked')!=='1') applyThemeFont(th.font);
       /* При обычной загрузке страницы фигуры темы уже лежат в isr-bgfx-shapes
          (bgfxPersist сохраняет их сразу при применении/сохранении), поэтому
@@ -2751,7 +2823,7 @@ function initTheme(){
     }
   }
   if(activeThemeId==='custom'){
-    applyCustomTheme(customThemeVars,'custom',{hw: sGet('isr-custom-hw')==='1'}); return;
+    applyCustomTheme(customThemeVars,'custom',{ev: evFromStored(sGet('isr-custom-hw'))}); return;
   }
   const builtIn = allBuiltInThemes().find(t=>t.id===activeThemeId);
   if(builtIn){ applyBuiltInTheme(activeThemeId, {keepAuto:true}); return; }
@@ -2762,7 +2834,8 @@ function initTheme(){
   pendingExtraThemeId = activeThemeId;
   const cache = sGetJSON('isr-extra-theme-cache', null);
   if(cache && cache.id===activeThemeId && cache.vars){
-    if(cache.hw) document.documentElement.setAttribute('data-theme', HALLOWEEN_ID);
+    const cev = evFromStored(cache.ev || (cache.hw ? '1' : null));
+    if(cev) document.documentElement.setAttribute('data-theme', cev);
     else document.documentElement.removeAttribute('data-theme');
     clearCustomVarsFromDOM();
     applyVarsToDOM(cache.vars);
@@ -2985,7 +3058,8 @@ document.getElementById('saveCustomBtn').addEventListener('click',()=>{
     font: (typeof layoutFont!=='undefined'?layoutFont:null),
     shapes: shapesNow,
     bgEnabled: bgEnabledNow,
-    hw: document.documentElement.getAttribute('data-theme')===HALLOWEEN_ID
+    ev: currentEvent(),
+    hw: currentEvent()===HALLOWEEN_ID
   });
   sSetJSON('isr-saved-themes',saved);
   buildSavedThemes();
@@ -3044,9 +3118,10 @@ function encodeThemeCode(vars){
   flags |= (bgEnabled==='on' ? 1:0) << 5;
   /* бит 6 — включён хэллоуинский декор на момент создания кода; бит 7 — кладбище скрыто.
      Старые версии декодера эти биты просто игнорируют, поэтому формат остаётся ISR3. */
-  const hwOn = document.documentElement.getAttribute('data-theme')===HALLOWEEN_ID;
+  const evNow = currentEvent();
+  const hwOn = !!evNow;
   flags |= (hwOn ? 1:0) << 6;
-  flags |= ((hwOn && layoutGraveyard==='off') ? 1:0) << 7;
+  flags |= ((hwOn && layoutGraveyard==='off') ? 1:0) << 7;   // «ёлки/кладбище внизу скрыты» — одна настройка на оба ивента
   bytes.push(flags);
 
   bytes.push(clampByte(shapes.length));
@@ -3080,6 +3155,9 @@ function encodeThemeCode(vars){
     bytes.push(r,g,b);
   });
 
+  /* Какой именно ивент: байт в самом конце кода (1 = Новый год). Для Хэллоуина и обычных тем байта нет —
+     так все прежние коды остаются без изменений, а старые версии декодера хвост просто не читают. */
+  if(evNow===NEWYEAR_ID) bytes.push(1);
   return 'ISR3-' + bytesToBase64Url(bytes);
 }
 
@@ -3100,7 +3178,7 @@ function decodeThemeCodeV2(b64part){
     const stripe = ((flags>>3) & 1) ? 'on' : 'off';
     const noise = ((flags>>4) & 1) ? 'on' : 'off';
     const bgEnabled = ((flags>>5) & 1) ? 'on' : 'off';
-    const halloween = !!((flags>>6) & 1);
+    const evFlag = !!((flags>>6) & 1);
     const hwGraveyardOff = !!((flags>>7) & 1);
     const font = THEME_CODE_FONTS[fontIdx] || THEME_CODE_FONTS[0];
 
@@ -3120,9 +3198,10 @@ function decodeThemeCodeV2(b64part){
       shapes.push({ id: bgfxUid(), type, x, y, width: size, height: size, rotate, opacity, blur, color });
     }
 
+    const event = evFlag ? HALLOWEEN_ID : null;
     return {
       vars,
-      layout: { radius, scale, font, fontLocked, stripe, noise, halloween, hwGraveyardOff },
+      layout: { radius, scale, font, fontLocked, stripe, noise, event, hwGraveyardOff },
       bg: { enabled: bgEnabled, shapes }
     };
   } catch(e){ return null; }
@@ -3148,7 +3227,7 @@ function decodeThemeCodeV3(b64part){
     const stripe = ((flags>>3) & 1) ? 'on' : 'off';
     const noise = ((flags>>4) & 1) ? 'on' : 'off';
     const bgEnabled = ((flags>>5) & 1) ? 'on' : 'off';
-    const halloween = !!((flags>>6) & 1);
+    const evFlag = !!((flags>>6) & 1);
     const hwGraveyardOff = !!((flags>>7) & 1);
     const font = THEME_CODE_FONTS[fontIdx] || THEME_CODE_FONTS[0];
 
@@ -3172,9 +3251,11 @@ function decodeThemeCodeV3(b64part){
       shapes.push({ id: bgfxUid(), type, x, y, width, height, rotate, opacity, blur, color });
     }
 
+    /* Хвостовой байт после фигур: 1 = «Новый год». Нет байта = Хэллоуин (так выглядят все прежние коды). */
+    const event = evFlag ? (buf[i]===1 ? NEWYEAR_ID : HALLOWEEN_ID) : null;
     return {
       vars,
-      layout: { radius, scale, font, fontLocked, stripe, noise, halloween, hwGraveyardOff },
+      layout: { radius, scale, font, fontLocked, stripe, noise, event, hwGraveyardOff },
       bg: { enabled: bgEnabled, shapes }
     };
   } catch(e){ return null; }
@@ -3206,7 +3287,7 @@ document.getElementById('genThemeCodeBtn').addEventListener('click',()=>{
   out.value = code;
   out.select();
   if(navigator.clipboard){
-    navigator.clipboard.writeText(code).then(()=>showToast(document.documentElement.getAttribute('data-theme')===HALLOWEEN_ID ? 'Код темы скопирован! (интерфейс, фон и Хэллоуин-декор)' : 'Код темы скопирован! (включает интерфейс и фон)')).catch(()=>showToast('Код создан — скопируйте вручную'));
+    navigator.clipboard.writeText(code).then(()=>showToast(currentEvent() ? 'Код темы скопирован! (интерфейс, фон и '+(currentEvent()===NEWYEAR_ID?'новогодний':'Хэллоуин-')+'декор)' : 'Код темы скопирован! (включает интерфейс и фон)')).catch(()=>showToast('Код создан — скопируйте вручную'));
   } else {
     showToast('Код создан — скопируйте вручную');
   }
@@ -3217,11 +3298,11 @@ document.getElementById('importThemeCodeBtn').addEventListener('click',()=>{
   if(!decoded){ showToast('Код темы недействителен'); return; }
   const { vars, layout, bg } = decoded;
   customThemeVars = {...vars};
-  applyCustomTheme(vars,'custom',{hw: !!(layout && layout.halloween)});
+  applyCustomTheme(vars,'custom',{ev: (layout && layout.event) || null});
   syncCustomEditorInputs(vars);
 
   if(layout){
-    layoutGraveyard = (layout.halloween && layout.hwGraveyardOff) ? 'off' : 'on';
+    layoutGraveyard = (layout.event && layout.hwGraveyardOff) ? 'off' : 'on';
     sSet('isr-hw-graveyard', layoutGraveyard);
     layoutRadius = layout.radius ?? 0;
     layoutScale = layout.scale ?? 100;
@@ -3307,7 +3388,7 @@ let layoutScale = parseInt(sGet('isr-scale')||'100');
 let layoutFont = sGet('isr-font')||"'IBM Plex Sans', sans-serif";
 let layoutStripe = sGet('isr-stripe')||'on';
 let layoutNoise = sGet('isr-noise')||'on';
-let layoutGraveyard = sGet('isr-hw-graveyard')||'on'; // «кладбище с тыквами» внизу (тема Хэллоуин)
+let layoutGraveyard = sGet('isr-hw-graveyard')||'on'; // декор внизу: кладбище с тыквами (Хэллоуин) / ёлки с подарками (Новый год)
 
 function applyLayout(){
   document.documentElement.style.setProperty('--radius', layoutRadius+'px');
@@ -3332,8 +3413,10 @@ function syncLayoutUI(){
   document.querySelectorAll('#noiseGroup .seg-btn').forEach(b=>b.classList.toggle('active',b.dataset.value===layoutNoise));
   document.querySelectorAll('#graveyardGroup .seg-btn').forEach(b=>b.classList.toggle('active',b.dataset.value===layoutGraveyard));
   /* Настройка видна только пока включена тема Хэллоуин */
-  const gy = document.getElementById('graveyardSetting');
-  if(gy) gy.style.display = document.documentElement.getAttribute('data-theme')===HALLOWEEN_ID ? '' : 'none';
+  const gy = document.getElementById('graveyardSetting'), gev = currentEvent();
+  if(gy) gy.style.display = gev ? '' : 'none';
+  const gl = document.getElementById('graveyardLabel');
+  if(gl) gl.textContent = gev===NEWYEAR_ID ? 'Новый год: ёлки, подарки и снеговик внизу' : 'Хэллоуин: кладбище и тыквы внизу';
 }
 
 document.getElementById('radiusSlider').addEventListener('input',e=>{
@@ -4270,7 +4353,7 @@ const PF_ID_RE = /^\d{5,25}$/;
 const PF_CATS = { ads:'реклама, ссылки или контакты', sexual:'18+ / порнография', minors:'сексуализация несовершеннолетних', nazi:'нацистская символика', extremism:'экстремизм / терроризм', hate:'ненависть / дискриминация', gore:'жестокость / шок-контент', self_harm:'самоповреждение', illegal:'незаконный контент', other:'запрещённый контент' };
 const pfCatText = arr => (arr || []).map(c => PF_CATS[c] || null).filter(Boolean).join(', ');
 const PF_RARITY = { common:['Обычный',''], rare:['Редкий','pf-r-rare'], epic:['Эпический','pf-r-epic'], legendary:['Легендарный','pf-r-legendary'] };
-const PF_NAMES = { copper:'Медный', silver:'Серебряный', crown:'Золотая корона', crystal:'Легендарный кристалл', veteran:'Ветеран ИСР', mechanic:'Механик', legend:'Легенда сервера', danger:'Опасный тип' };
+const PF_NAMES = { copper:'Медный', silver:'Серебряный', crown:'Золотая корона', crystal:'Легендарный кристалл', veteran:'Ветеран ИСР', mechanic:'Механик', legend:'Легенда сервера', danger:'Опасный тип', winter_badge: "Новый год" };
 const pfEl = id => document.getElementById(id);
 const pfMk = (tag, cls, text) => { const n = document.createElement(tag); if(cls) n.className = cls; if(text!=null) n.textContent = text; return n; };
 const pfNum = n => Number(n).toLocaleString('ru-RU');
@@ -4996,7 +5079,7 @@ pfEl('pfRepSend').addEventListener('click', async () => {
 /* ============================================================
    АДМИН-ПАНЕЛЬ (#admin). Видна только стаффу; все действия проверяет Worker.
 ============================================================ */
-const AD = { prefill:null, ready:false, cat:null, unbanned:{} };
+const AD = { prefill:null, ready:false, cat:null, unbanned:{}, rank:null };
 /* Хранилище (KV) обновляется с задержкой до минуты, поэтому только что снятые баны не показываем как действующие */
 const adUnbanned = id => AD.unbanned[id] && Date.now() - AD.unbanned[id] < 120000;
 const AD_UNBAN_NOTE = 'Бан снят. Для пользователя изменение вступит в силу в течение минуты: так обновляется хранилище.';
@@ -5014,6 +5097,8 @@ async function adOpen(){
       const names = (me.roles || []).map(x => (x.name || 'без названия')+' ('+x.id+')').join(', ') || 'ролей нет';
       return adState('Нет доступа. Вы не модератор сайта');
     }
+    AD.rank = me.siteRank || null;                 // конструктор кейсов — только разработчику и президенту
+    pfEl('stfCasesTab').hidden = !AD.rank;
   } catch(e){ return adState('Нет связи с сервером.'); }
   pfEl('stfState').hidden = true; pfEl('stfMain').hidden = false;
   setTimeout(() => { const bx = document.querySelector('#staffpanel .stf-box'); if(!bx || bx.offsetHeight===0 || getComputedStyle(bx).display==='none') showToast('Админ-панель скрыта расширением браузера (блокировщиком рекламы). Отключите его для этого сайта.'); }, 700);
@@ -5022,8 +5107,8 @@ async function adOpen(){
 }
 function adTab(t){
   document.querySelectorAll('#stfTabs button').forEach(b => b.classList.toggle('on', b.dataset.tab===t));
-  ['users','bans','badges','review','reports','logs'].forEach(n => { pfEl('stf'+n.charAt(0).toUpperCase()+n.slice(1)).hidden = t!==n; });
-  if(t==='bans') adLoadBans(); if(t==='badges') adLoadBadges(); if(t==='review') adLoadReview(); if(t==='reports') adLoadReports(); if(t==='logs') adLogsReset();
+  ['users','bans','badges','review','reports','logs','cases'].forEach(n => { pfEl('stf'+n.charAt(0).toUpperCase()+n.slice(1)).hidden = t!==n; });
+  if(t==='bans') adLoadBans(); if(t==='badges') adLoadBadges(); if(t==='review') adLoadReview(); if(t==='reports') adLoadReports(); if(t==='logs') adLogsReset(); if(t==='cases') adLoadCases();
 }
 pfEl('stfTabs').addEventListener('click', e => { const b = e.target.closest('button[data-tab]'); if(b) adTab(b.dataset.tab); });
 const adErr = { forbidden:'Нет прав', target_protected:'Нельзя: этот человек не ниже вас по должности (президент > разработчик > модератор)', not_found:'Не найдено', bad_body:'Неверные данные', bad_value:'Неверное значение' };
@@ -5272,7 +5357,7 @@ async function adLoadReports(){
 }
 
 /* ----- журнал действий модераторов: новые сверху, порциями при прокрутке ----- */
-const AD_ACTS = { ban:'Бан', unban:'Снятие бана', delete_profile:'Удаление профиля', delete_img:'Удаление картинки', hide_profile:'Скрытие профиля', unhide_profile:'Возврат профиля', grant_badge:'Выдача бейджа', revoke_badge:'Снятие бейджа', ai_block:'ИИ отклонил картинку', ai_approve:'Одобрена после проверки', ai_reject:'Удалена после проверки', case_role:'Роль из кейса', case_fail:'Сбой кейса (деньги возвращены)', report_accept:'Жалоба принята', report_reject:'Жалоба отклонена', report_expired:'Жалоба отклонена автоматически', ad_unavailable:'Поиск рекламы недоступен' };
+const AD_ACTS = { ban:'Бан', unban:'Снятие бана', delete_profile:'Удаление профиля', delete_img:'Удаление картинки', hide_profile:'Скрытие профиля', unhide_profile:'Возврат профиля', grant_badge:'Выдача бейджа', cases_edit:'Изменение кейсов', cases_reset:'Сброс кейсов', revoke_badge:'Снятие бейджа', ai_block:'ИИ отклонил картинку', ai_approve:'Одобрена после проверки', ai_reject:'Удалена после проверки', case_role:'Роль из кейса', case_fail:'Сбой кейса (деньги возвращены)', report_accept:'Жалоба принята', report_reject:'Жалоба отклонена', report_expired:'Жалоба отклонена автоматически', ad_unavailable:'Поиск рекламы недоступен' };
 const AD_LOG = { cursor:null, loading:false, done:false, n:0 };
 function adLogDetail(l){
   const kindImg = l.k==='banner' ? 'баннер' : l.k==='bg' ? 'фон' : (l.k || '');
@@ -5288,7 +5373,7 @@ function adLogDetail(l){
   else if(l.k) p.push(kindImg);
   return p.filter(Boolean).join(' · ');
 }
-const AD_TONE = { ban:'bad', hide_profile:'warn', delete_img:'bad', delete_profile:'bad', ai_block:'bad', ai_reject:'warn', report_reject:'mute', report_expired:'mute', unban:'ok', unhide_profile:'ok', ai_approve:'ok', report_accept:'ok', grant_badge:'ok', revoke_badge:'warn', ad_unavailable:'warn', case_fail:'bad', case_role:'info' };
+const AD_TONE = { ban:'bad', hide_profile:'warn', delete_img:'bad', delete_profile:'bad', ai_block:'bad', ai_reject:'warn', report_reject:'mute', report_expired:'mute', unban:'ok', unhide_profile:'ok', ai_approve:'ok', report_accept:'ok', grant_badge:'ok', cases_edit:'warn', cases_reset:'warn', revoke_badge:'warn', ad_unavailable:'warn', case_fail:'bad', case_role:'info' };
 function adLogRow(l){
   const row = pfMk('div','stf-lrow'), act = AD_ACTS[l.act] || l.act;
   const who = l.by==='ai' ? 'ИИ-проверка' : (l.byName || l.by || '');
@@ -5357,6 +5442,211 @@ async function adLoadBadges(){
     tr.insertCell().textContent = b.enabled === false ? 'выключен' : 'да';
   });
   wrap.appendChild(t); box.appendChild(wrap);
+}
+
+/* ============================================================
+   КОНСТРУКТОР КЕЙСОВ (вкладка админ-панели, только разработчик и президент)
+   Каталог сохраняется в Worker (KV cfg:cases) и сразу работает на сайте: переменная CASES больше не нужна.
+   Выпадение по-прежнему выбирает только Worker; здесь — только редактирование каталога.
+============================================================ */
+const CB = { cases:[], sel:0, meta:{ badges:[], roles:[] }, source:'', json:false, err:'', refs:{} };
+const CB_IMAGES = ['starter_case','silver_case','black_gold_case','promcoin_case','crate_case','newyear_case'].map(n => 'img/cases/'+n+'.svg');
+const CB_MD = /^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
+const CB_SRC = { constructor:'сохранено в конструкторе', env:'берётся из переменной Worker CASES (после первого сохранения заменится конструктором)', default:'примеры по умолчанию (после первого сохранения заменятся конструктором)' };
+const cbTier = c => c < 1 ? ['Легендарный','warn'] : c < 5 ? ['Эпический','info'] : c < 20 ? ['Редкий','ok'] : ['Обычный','mute'];
+const cbNewDrop = type => type==='badge' ? { type:'badge', id:(CB.meta.badges[0]||{}).id||'copper', weight:5 }
+  : type==='role' ? { type:'role', roleId:(CB.meta.roles[0]||{}).id||'', name:'', weight:1, dup:'' } : { type:'money', amount:1000, weight:10 };
+const cbNewCase = () => ({ id:'case_'+Math.random().toString(36).slice(2,7), name:'Новый кейс', desc:'', emoji:'📦', image:'', price:1000, enabled:true, from:'', to:'', drops:[cbNewDrop('money')] });
+const cbNewYear = () => ({ id:'newyear', name:'Новогодний кейс', desc:'Только на праздники: с 1 декабря по 5 января.', emoji:'🎄', image:'img/cases/newyear_case.svg', price:3000, enabled:true, from:'12-01', to:'01-05', drops:[
+  { type:'money', amount:1000, weight:48 }, { type:'money', amount:2500, weight:28 }, { type:'money', amount:5000, weight:13 }, { type:'money', amount:15000, weight:5 }, { type:'money', amount:50000, weight:1 },
+  { type:'badge', id:'crown', weight:3 }, { type:'badge', id:'crystal', weight:2 } ] });
+const cbFromServer = c => ({ id:c.id, name:c.name, desc:c.desc||'', emoji:c.emoji||'📦', image:c.image||'', price:c.price, enabled:c.enabled!==false, from:c.from||'', to:c.to||'',
+  drops:(c.drops||[]).map(d => d.type==='role' ? { type:'role', roleId:d.roleId, name:d.name||'', weight:d.weight, dup:d.dup==null ? '' : d.dup } : { ...d }) });
+function cbOut(c){
+  const o = { id:String(c.id).trim(), name:String(c.name).trim(), desc:String(c.desc||'').trim(), emoji:String(c.emoji||'').trim() || '📦', price:Math.round(Number(c.price)), enabled:!!c.enabled };
+  if(c.image && String(c.image).trim()) o.image = String(c.image).trim();
+  if(c.from && c.to){ o.from = c.from; o.to = c.to; }
+  o.drops = c.drops.map(d => {
+    const w = Number(d.weight);
+    if(d.type==='money') return { type:'money', amount:Math.round(Number(d.amount)), weight:w };
+    if(d.type==='badge') return { type:'badge', id:d.id, weight:w };
+    const r = { type:'role', roleId:String(d.roleId).trim(), weight:w };
+    if(String(d.name||'').trim()) r.name = String(d.name).trim();
+    if(d.dup!=='' && d.dup!=null && Number.isInteger(Number(d.dup))) r.dup = Number(d.dup);
+    return r;
+  });
+  return o;
+}
+function cbCheck(){                                   // быстрая проверка до отправки; точную делает Worker
+  const ids = new Set(), out = [];
+  CB.cases.forEach((c, n) => {
+    const t = '«'+(c.name || c.id || ('№'+(n+1)))+'»';
+    if(!PF_HASH_RE.test(String(c.id).trim())) out.push('Кейс '+t+': ID — латиница, цифры и _');
+    else if(ids.has(String(c.id).trim())) out.push('Кейс '+t+': ID повторяется');
+    ids.add(String(c.id).trim());
+    if(!Number.isInteger(Number(c.price)) || c.price < 1) out.push('Кейс '+t+': цена — целое число от 1');
+    if(!!c.from !== !!c.to || (c.from && !CB_MD.test(c.from)) || (c.to && !CB_MD.test(c.to))) out.push('Кейс '+t+': даты окна — формат ММ-ДД (12-01) в обоих полях или пусто в обоих');
+    if(!c.drops.length) out.push('Кейс '+t+': добавьте хотя бы один приз');
+    c.drops.forEach((d, i) => {
+      if(!(Number(d.weight) > 0)) out.push('Кейс '+t+', приз №'+(i+1)+': вес должен быть больше 0');
+      if(d.type==='money' && !(Number(d.amount) > 0)) out.push('Кейс '+t+', приз №'+(i+1)+': укажите сумму');
+      if(d.type==='role' && !PF_ID_RE.test(String(d.roleId).trim())) out.push('Кейс '+t+', приз №'+(i+1)+': выберите роль или вставьте её ID');
+    });
+  });
+  return out;
+}
+function cbStats(c){
+  const total = c.drops.reduce((t, d) => t + (Number(d.weight) > 0 ? Number(d.weight) : 0), 0);
+  let ev = 0;
+  c.drops.forEach(d => {
+    const w = Number(d.weight) > 0 ? Number(d.weight) : 0, ch = total ? w/total : 0;
+    const v = d.type==='money' ? Number(d.amount)||0 : d.type==='badge' ? ((CB.meta.badges.find(b => b.id===d.id)||{}).price||0) : (Number(d.dup)||0);
+    ev += ch*v;
+  });
+  return { total, ev };
+}
+function cbFresh(){                                   // обновить вычисляемое (шансы, итоги, подписи), не пересобирая поля ввода
+  const c = CB.cases[CB.sel], R = CB.refs; if(!c || !R.rows) return;
+  const st = cbStats(c);
+  c.drops.forEach((d, i) => {
+    const ch = st.total && Number(d.weight) > 0 ? Number(d.weight)/st.total*100 : 0, t = cbTier(ch), cell = R.rows[i]; if(!cell) return;
+    cell.textContent = ''; cell.appendChild(pfMk('span', null, (Math.round(ch*100)/100)+'% ')); cell.appendChild(adChip(t[0], t[1]));
+  });
+  const price = Math.round(Number(c.price)) || 0, rtp = price ? st.ev/price*100 : 0;
+  R.sum.textContent = '';
+  R.sum.appendChild(document.createTextNode('Сумма весов: '+(Math.round(st.total*100)/100)+'. Средняя стоимость приза: '+pfNum(Math.round(st.ev))+' (деньги + цена бейджей + компенсации за роли). Цена кейса: '+pfNum(price)+'. Возврат игроку в среднем: '));
+  R.sum.appendChild(pfMk('b', rtp > 100 ? 'bad' : 'ok', (Math.round(rtp*10)/10)+'%'));
+  R.sum.appendChild(document.createTextNode(rtp > 100 ? ' — кейс в среднем выгоднее цены: экономика будет «печатать» монеты.' : ' — в пределах цены кейса.'));
+  R.preName.textContent = c.name || c.id; R.preDesc.textContent = (c.desc || '') + (c.from && c.to ? '  ['+c.from+' … '+c.to+' каждый год]' : '');
+  R.prePrice.textContent = pfNum(price)+' '+pfCoins(price);
+  R.prePic.textContent = '';
+  if(c.image && /^img\/[A-Za-z0-9_\-\/.]+\.(svg|png|webp|jpe?g|gif)$/i.test(c.image.trim()) && !c.image.includes('..')){ const im = new Image(); im.alt = ''; im.src = c.image.trim(); im.onerror = () => { R.prePic.textContent = c.emoji || '📦'; }; R.prePic.appendChild(im); }
+  else R.prePic.textContent = c.emoji || '📦';
+  R.items[CB.sel] && R.items[CB.sel](c);
+}
+function cbField(label, input, cls){ const w = pfMk('label','cb-f'+(cls?' '+cls:'')); w.appendChild(pfMk('span', null, label)); w.appendChild(input); return w; }
+function cbInput(c, key, opts = {}){
+  const i = pfMk('input','input-text'); i.type = opts.type || 'text'; i.value = c[key] == null ? '' : c[key]; if(opts.ph) i.placeholder = opts.ph; if(opts.max) i.maxLength = opts.max; if(opts.min!=null) i.min = opts.min; if(opts.step) i.step = opts.step;
+  i.addEventListener('input', () => { c[key] = (opts.type==='number' && i.value!=='') ? Number(i.value) : i.value; cbFresh(); });
+  return i;
+}
+function cbSelect(options, value, onChange){
+  const s = pfMk('select','input-text'); options.forEach(([v, t]) => { const o = document.createElement('option'); o.value = v; o.textContent = t; s.appendChild(o); });
+  s.value = value; if(s.value !== String(value) && options.length) s.value = options[0][0]; s.addEventListener('change', () => onChange(s.value)); return s;
+}
+function cbDropRow(c, d, i, tb){
+  const tr = tb.insertRow();
+  const typ = cbSelect([['money','Деньги'],['badge','Бейдж'],['role','Роль Discord']], d.type, v => { c.drops[i] = { ...cbNewDrop(v), weight:d.weight }; cbRender(); });
+  tr.insertCell().appendChild(typ);
+  const vc = tr.insertCell();
+  if(d.type==='money'){ const a = cbInput(d, 'amount', { type:'number', min:1, step:1 }); a.classList.add('num'); vc.appendChild(a); }
+  else if(d.type==='badge'){
+    const opts = CB.meta.badges.map(b => [b.id, b.name+' ('+pfNum(b.price)+')']); if(!opts.some(o => o[0]===d.id)) opts.unshift([d.id, d.id]);
+    vc.appendChild(cbSelect(opts, d.id, v => { d.id = v; cbFresh(); }));
+  } else {
+    const opts = CB.meta.roles.map(r => [r.id, r.name]); if(d.roleId && !opts.some(o => o[0]===d.roleId)) opts.unshift([d.roleId, 'ID '+d.roleId]);
+    if(opts.length){ vc.appendChild(cbSelect(opts, d.roleId, v => { d.roleId = v; cbFresh(); })); }
+    else { const r = cbInput(d, 'roleId', { ph:'ID роли (цифры)' }); vc.appendChild(r); }
+  }
+  const nm = tr.insertCell();
+  if(d.type==='role'){ nm.appendChild(cbInput(d, 'name', { ph:'Подпись (необязательно)', max:40 })); } else nm.appendChild(pfMk('span','pf-hint', d.type==='badge' ? 'если уже есть — деньги по цене бейджа' : '—'));
+  const w = cbInput(d, 'weight', { type:'number', min:0, step:'any' }); w.classList.add('num'); tr.insertCell().appendChild(w);
+  const dc = tr.insertCell();
+  if(d.type==='role'){ const dp = cbInput(d, 'dup', { type:'number', min:0, step:1, ph:'компенс.' }); dp.title = 'Сколько денег выдать, если такая роль у игрока уже есть'; dp.classList.add('num'); dc.appendChild(dp); } else dc.appendChild(pfMk('span','pf-hint','—'));
+  CB.refs.rows[i] = tr.insertCell();
+  const del = tr.insertCell(); del.appendChild(adBtn('✕', () => { if(c.drops.length < 2) return showToast('В кейсе должен остаться хотя бы один приз'); c.drops.splice(i, 1); cbRender(); }, 'stf-danger'));
+}
+function cbRender(){
+  const box = pfEl('stfCases'); box.textContent = ''; CB.refs = { rows:[], items:{} };
+  if(CB.sel >= CB.cases.length) CB.sel = Math.max(0, CB.cases.length - 1);
+  const top = pfMk('div','cb-top');
+  top.appendChild(adBtn('+ Новый кейс', () => { CB.cases.push(cbNewCase()); CB.sel = CB.cases.length - 1; cbRender(); }));
+  top.appendChild(adBtn('🎄 Шаблон «Новогодний»', () => { const t = cbNewYear(); if(CB.cases.some(x => x.id===t.id)) t.id = 'newyear_'+Math.random().toString(36).slice(2,5); CB.cases.push(t); CB.sel = CB.cases.length - 1; cbRender(); showToast('Шаблон добавлен. Идёт с 1 декабря по 5 января каждый год'); }));
+  top.appendChild(pfMk('span','grow'));
+  top.appendChild(adBtn('{ } JSON', () => { CB.json = !CB.json; cbRender(); }));
+  top.appendChild(adBtn('Сбросить к умолчанию', cbReset, 'stf-danger'));
+  top.appendChild(adBtn('💾 Сохранить кейсы', cbSave));
+  box.appendChild(top);
+  box.appendChild(pfMk('p','pf-hint','Источник каталога: '+(CB_SRC[CB.source] || CB.source)+'. Изменения вступают в силу после сохранения (у части игроков — в течение минуты: так обновляется хранилище). Приз выбирает только Worker по весам; шанс = вес / сумма весов кейса.'));
+  if(CB.err){ box.appendChild(pfMk('div','cb-err', CB.err)); }
+  if(CB.json){
+    const ta = pfMk('textarea','input-text cb-json'); ta.value = JSON.stringify(CB.cases.map(cbOut), null, 2); ta.spellcheck = false; box.appendChild(ta);
+    const r = pfMk('div','stf-row');
+    r.appendChild(adBtn('Применить JSON', () => { try { const v = JSON.parse(ta.value); if(!Array.isArray(v)) throw new Error('нужен массив'); CB.cases = v.map(cbFromServer); CB.json = false; CB.err = ''; cbRender(); showToast('JSON применён — не забудьте сохранить'); } catch(e){ showToast('Неверный JSON: '+e.message); } }));
+    r.appendChild(adBtn('Скопировать', () => { navigator.clipboard ? navigator.clipboard.writeText(ta.value).then(() => showToast('Скопировано')) : (ta.select(), showToast('Выделено — скопируйте вручную')); }));
+    box.appendChild(r); return;
+  }
+  const wrap = pfMk('div','cb-wrap'), list = pfMk('div','cb-list'); wrap.appendChild(list);
+  CB.cases.forEach((c, n) => {
+    const it = pfMk('button','cb-item'+(n===CB.sel?' on':'')); it.type = 'button';
+    const em = pfMk('span','em'), tx = pfMk('span','tx'), nm = pfMk('b'), sm = pfMk('small'); tx.appendChild(nm); tx.appendChild(sm); it.appendChild(em); it.appendChild(tx);
+    CB.refs.items[n] = cc => { nm.textContent = cc.name || cc.id; sm.textContent = pfNum(Number(cc.price)||0)+' · призов: '+cc.drops.length+(cc.enabled ? '' : ' · выключен')+(cc.from && cc.to ? ' · '+cc.from+'…'+cc.to : ''); it.classList.toggle('off', !cc.enabled); em.textContent = cc.emoji || '📦'; };
+    CB.refs.items[n](c);
+    it.addEventListener('click', () => { CB.sel = n; cbRender(); });
+    list.appendChild(it);
+  });
+  const c = CB.cases[CB.sel];
+  if(!c){ wrap.appendChild(pfMk('div','stf-state','Кейсов нет. Нажмите «+ Новый кейс» или добавьте шаблон.')); box.appendChild(wrap); return; }
+  const ed = pfMk('div','cb-ed'); wrap.appendChild(ed);
+  const g = pfMk('div','cb-grid');
+  g.appendChild(cbField('ID (латиница, цифры, _)', cbInput(c, 'id', { max:64 })));
+  g.appendChild(cbField('Название', cbInput(c, 'name', { max:40 })));
+  g.appendChild(cbField('Цена (промкоины)', cbInput(c, 'price', { type:'number', min:1, step:1 })));
+  g.appendChild(cbField('Эмодзи (если нет картинки)', cbInput(c, 'emoji', { max:4 })));
+  g.appendChild(cbField('Описание (до 160 символов)', cbInput(c, 'desc', { max:160 }), 'wide'));
+  const img = cbInput(c, 'image', { ph:'img/cases/….svg' }); const dl = pfMk('datalist'); dl.id = 'cbImgs'; CB_IMAGES.forEach(p => { const o = document.createElement('option'); o.value = p; dl.appendChild(o); }); img.setAttribute('list','cbImgs'); img.appendChild(dl);
+  g.appendChild(cbField('Картинка (путь внутри сайта, папка img/)', img, 'wide')); g.appendChild(dl);
+  g.appendChild(cbField('Окно «каждый год»: с (ММ-ДД)', cbInput(c, 'from', { ph:'12-01', max:5 })));
+  g.appendChild(cbField('…по (ММ-ДД, включительно)', cbInput(c, 'to', { ph:'01-05', max:5 })));
+  const chk = pfMk('label','cb-chk'), cb = pfMk('input'); cb.type = 'checkbox'; cb.checked = !!c.enabled; cb.addEventListener('change', () => { c.enabled = cb.checked; cbFresh(); });
+  chk.appendChild(cb); chk.appendChild(document.createTextNode('Кейс включён (продаётся)')); g.appendChild(chk);
+  ed.appendChild(g);
+  ed.appendChild(pfMk('p','pf-hint','Окно: оставьте обе даты пустыми — кейс доступен круглый год. Если «с» позже «по» (12-01 → 01-05), окно переходит через Новый год. Время московское. Вне окна кейс скрыт и не открывается.'));
+  const pre = pfMk('div','cb-pre'), pic = pfMk('div','pic'), tt = pfMk('div'), nmE = pfMk('div','tt'), dsE = pfMk('div','ds'), prE = pfMk('div','ds');
+  tt.appendChild(nmE); tt.appendChild(dsE); tt.appendChild(prE); pre.appendChild(pic); pre.appendChild(tt); ed.appendChild(pre);
+  Object.assign(CB.refs, { prePic:pic, preName:nmE, preDesc:dsE, prePrice:prE });
+  ed.appendChild(pfMk('div','sg-label','Призы'));
+  const sc = pfMk('div','stf-scroll'), t = pfMk('table','cb-dt'); const hr = t.createTHead().insertRow();
+  ['Тип','Значение','Подпись / заметка','Вес','Компенсация','Шанс',''].forEach(h => hr.appendChild(pfMk('th', null, h)));
+  const tb = t.createTBody(); c.drops.forEach((d, i) => cbDropRow(c, d, i, tb)); sc.appendChild(t); ed.appendChild(sc);
+  const ar = pfMk('div','stf-row');
+  ar.appendChild(adBtn('+ Деньги', () => { c.drops.push(cbNewDrop('money')); cbRender(); }));
+  ar.appendChild(adBtn('+ Бейдж', () => { c.drops.push(cbNewDrop('badge')); cbRender(); }));
+  ar.appendChild(adBtn('+ Роль Discord', () => { if(!CB.meta.roles.length && !confirm('Список ролей сервера недоступен (нет токена бота). Роль придётся указывать по ID. Продолжить?')) return; c.drops.push(cbNewDrop('role')); cbRender(); }));
+  ed.appendChild(ar);
+  const sum = pfMk('div','cb-sum'); CB.refs.sum = sum; ed.appendChild(sum);
+  const ac = pfMk('div','stf-row');
+  ac.appendChild(adBtn('⧉ Дублировать кейс', () => { const n = JSON.parse(JSON.stringify(c)); n.id = (c.id+'_copy').slice(0, 60); n.name = (c.name+' (копия)').slice(0, 40); CB.cases.splice(CB.sel+1, 0, n); CB.sel++; cbRender(); }));
+  ac.appendChild(adBtn('↑ Выше', () => { if(CB.sel > 0){ CB.cases.splice(CB.sel-1, 0, CB.cases.splice(CB.sel, 1)[0]); CB.sel--; cbRender(); } }));
+  ac.appendChild(adBtn('↓ Ниже', () => { if(CB.sel < CB.cases.length-1){ CB.cases.splice(CB.sel+1, 0, CB.cases.splice(CB.sel, 1)[0]); CB.sel++; cbRender(); } }));
+  ac.appendChild(adBtn('Удалить кейс', () => { if(!confirm('Удалить кейс «'+(c.name||c.id)+'»? Изменение вступит в силу после сохранения.')) return; CB.cases.splice(CB.sel, 1); cbRender(); }, 'stf-danger'));
+  ed.appendChild(ac);
+  box.appendChild(wrap); cbFresh();
+}
+async function cbSave(){
+  const bad = cbCheck();
+  if(bad.length){ CB.err = 'Исправьте:\n• '+bad.slice(0, 10).join('\n• '); cbRender(); return showToast('Есть ошибки в кейсах'); }
+  if(!CB.cases.length) return showToast('Нужен хотя бы один кейс');
+  try {
+    const r = await pfSend('PUT', '/api/admin/cases', { cases: CB.cases.map(cbOut) }), d = await pfJson(r);
+    if(!r.ok){
+      CB.err = d.error==='invalid_cases' ? 'Worker не принял каталог:\n• '+(d.details||[]).join('\n• ') : (adErr[d.error] || 'Ошибка: '+(d.error||r.status));
+      cbRender(); return showToast('Не сохранено');
+    }
+    CB.err = ''; CB.source = 'constructor'; cbRender(); showToast('Кейсы сохранены ('+d.count+')');
+  } catch(e){ showToast('Нет связи с сервером'); }
+}
+async function cbReset(){
+  if(!confirm('Удалить настройки конструктора? Сайт вернётся к кейсам из переменной Worker CASES (или к примерам по умолчанию).')) return;
+  if(await adCall('DELETE', '/api/admin/cases', undefined, 'Настройки конструктора удалены')) adLoadCases();
+}
+async function adLoadCases(){
+  const box = pfEl('stfCases'); if(!AD.rank){ box.textContent = ''; box.appendChild(pfMk('div','stf-state','Конструктор кейсов доступен разработчикам и президенту.')); return; }
+  box.textContent = ''; box.appendChild(pfMk('div','stf-state','Загрузка…'));
+  const d = await adCall('GET', '/api/admin/cases'); box.textContent = '';
+  if(!d){ box.appendChild(pfMk('div','stf-state','Не удалось загрузить кейсы.')); return; }
+  CB.cases = (d.cases || []).map(cbFromServer); CB.meta = { badges:d.badges || [], roles:d.roles || [] }; CB.source = d.source; CB.err = ''; CB.sel = 0; CB.json = false;
+  cbRender();
 }
 
 pfRoute();

@@ -1,0 +1,176 @@
+/* ============================================================
+   ИСР — ивентовая тема «Новый год» 🎄
+   Подключается в <head> страницы отдельным файлом, как и css/halloween.css.
+   Все правила действуют только при <html data-theme="newyear">, поэтому
+   на остальные темы этот файл никак не влияет.
+
+   Сезон задаётся в index.html (NEWYEAR_FROM / NEWYEAR_TO): каждый год
+   с 1 декабря по 5 января включительно. В сезон тема стоит первой в списке
+   и включается по умолчанию, после сезона убирается сама.
+
+   Эту же тему «держат» свои темы: если тема создана/сохранена/отправлена кодом
+   при включённом Новом годе, у неё остаётся data-theme="newyear", а цвета
+   приходят из её собственных переменных (они перебивают значения ниже).
+
+   Декор (снег, гирлянда, ёлки и подарки внизу) — чистый CSS/SVG, без JS.
+   Чтобы отключить декор — удалите блок «ДЕКОР» ниже.
+============================================================ */
+
+html[data-theme="newyear"] {
+  --paper: #0A1626;
+  --paper-2: #11233B;
+  --ink: #EAF3FF;
+  --ink-soft: #9DB7D6;
+  --yellow: #FF4D5A;          /* акцент — новогодний красный */
+  --yellow-deep: #FF7C86;
+  --steel: #060E1B;
+  --steel-2: #0E1D33;
+  --line: #1E3A5C;
+  --line-strong: #34608F;
+  --steel-text: #EAF3FF;
+  --steel-text-dim: #9DB7D6;
+  --accent: #FF4D5A;
+  --accent-deep: #FF7C86;
+
+  --ny-gold: #FFD166;
+  --ny-green: #3DDC97;
+  --ny-ice: #4CC9F0;
+  --ny-glow: color-mix(in srgb, var(--yellow) 50%, transparent);
+  --ny-frost: rgba(76, 201, 240, .16);
+  scrollbar-color: var(--yellow) var(--paper-2);
+}
+
+/* ===== ФОН: морозное сияние ===== */
+html[data-theme="newyear"] body {
+  background:
+    radial-gradient(ellipse 80% 45% at 50% -5%, var(--ny-frost), transparent 70%),
+    radial-gradient(ellipse 90% 40% at 50% 108%, color-mix(in srgb, var(--yellow) 16%, transparent), transparent 70%),
+    var(--paper);
+  background-attachment: fixed;
+}
+html[data-theme="newyear"] body::after { mix-blend-mode: screen; }
+
+/* ===== ШАПКА / ПОЛОСКА ===== */
+html[data-theme="newyear"] .stripe {
+  background: repeating-linear-gradient(135deg, var(--yellow) 0 18px, #F4F9FF 18px 36px);
+}
+html[data-theme="newyear"] header.top {
+  border-bottom-color: var(--yellow);
+  box-shadow: 0 4px 22px -6px var(--ny-glow);
+}
+html[data-theme="newyear"] .plate { box-shadow: 0 0 14px var(--ny-glow); }
+/* Ёлочка после подзаголовка в шапке — SVG вместо эмодзи (одинаково на всех устройствах) */
+html[data-theme="newyear"] .brand-text .sub::after {
+  content: ""; display: inline-block;
+  width: 1.5em; height: 1.5em; margin-left: .5em; vertical-align: -.35em;
+  background: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%27-24 -30 48 56%27%3E%3Cpath d=%27M0 -26 L13 -9 H6 L17 6 H8 L21 20 H-21 L-8 6 H-17 L-6 -9 H-13Z%27 fill=%27%232FA564%27/%3E%3Cpath d=%27M0 -26 L13 -9 H6 L17 6 H8 L21 20 H0Z%27 fill=%27%23238A52%27/%3E%3Crect x=%27-3%27 y=%2720%27 width=%276%27 height=%275%27 fill=%27%237A4A24%27/%3E%3Cpath d=%27M0 -30 l2.2 4.6 5 .7 -3.6 3.5 .9 5 -4.5 -2.4 -4.5 2.4 .9 -5 -3.6 -3.5 5 -.7Z%27 fill=%27%23FFD166%27/%3E%3Ccircle cx=%27-6%27 cy=%27-2%27 r=%272.3%27 fill=%27%23E63946%27/%3E%3Ccircle cx=%277%27 cy=%279%27 r=%272.3%27 fill=%27%23FFD166%27/%3E%3Ccircle cx=%27-9%27 cy=%2713%27 r=%272.3%27 fill=%27%234CC9F0%27/%3E%3Ccircle cx=%274%27 cy=%27-12%27 r=%272%27 fill=%27%23FFD166%27/%3E%3C/svg%3E") no-repeat center / contain;
+}
+html[data-theme="newyear"] ::selection { background: var(--yellow); color: var(--paper); }
+
+/* ===== КНОПКИ, ЗАГОЛОВКИ ===== */
+html[data-theme="newyear"] .btn-join-top,
+html[data-theme="newyear"] .btn-primary {
+  color: var(--paper);
+  box-shadow: 0 0 18px -2px var(--ny-glow);
+}
+html[data-theme="newyear"] .btn-join-top:hover,
+html[data-theme="newyear"] .btn-primary:hover {
+  color: var(--yellow);
+  box-shadow: 0 0 26px 0 var(--ny-glow);
+}
+html[data-theme="newyear"] .hero h1 span {
+  color: var(--yellow);
+  text-shadow: 0 0 26px var(--ny-glow);
+  animation: ny-shine 6s ease-in-out infinite;
+}
+html[data-theme="newyear"] .hero::before { opacity: .18; }
+html[data-theme="newyear"] .hero::after { opacity: .05; }
+html[data-theme="newyear"] .eyebrow { border-color: var(--line-strong); }
+
+@keyframes ny-shine {
+  0%, 100% { text-shadow: 0 0 26px var(--ny-glow); }
+  50%      { text-shadow: 0 0 10px var(--ny-glow), 0 0 34px color-mix(in srgb, var(--ny-gold) 45%, transparent); }
+}
+
+/* ============================================================
+   ДЕКОР (можно удалить целиком — тема останется цветовой)
+============================================================ */
+
+/* Гирлянда по всей ширине под шапкой: провод + тусклые лампочки... */
+html[data-theme="newyear"] header.top::before,
+html[data-theme="newyear"] header.top::after {
+  content: "";
+  position: absolute; top: 100%; left: 0; right: 0; height: 40px;
+  pointer-events: none;
+}
+html[data-theme="newyear"] header.top::before {
+  background: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%2740%27 viewBox=%270 0 160 40%27%3E%3Cpath d=%27M0 6 Q80.0 34 160 6%27 fill=%27none%27 stroke=%27%231b2a3d%27 stroke-width=%272%27/%3E%3Crect x=%2718%27 y=%2712.1%27 width=%274%27 height=%275%27 fill=%27%231b2a3d%27/%3E%3Cpath d=%27M15.5 17.1 Q20 29.1 24.5 17.1Z%27 fill=%27%23E63946%27 fill-opacity=%27.45%27/%3E%3Crect x=%2758%27 y=%2719.1%27 width=%274%27 height=%275%27 fill=%27%231b2a3d%27/%3E%3Cpath d=%27M55.5 24.1 Q60 36.1 64.5 24.1Z%27 fill=%27%23FFD166%27 fill-opacity=%27.45%27/%3E%3Crect x=%2798%27 y=%2719.1%27 width=%274%27 height=%275%27 fill=%27%231b2a3d%27/%3E%3Cpath d=%27M95.5 24.1 Q100 36.1 104.5 24.1Z%27 fill=%27%233DDC97%27 fill-opacity=%27.45%27/%3E%3Crect x=%27138%27 y=%2712.1%27 width=%274%27 height=%275%27 fill=%27%231b2a3d%27/%3E%3Cpath d=%27M135.5 17.1 Q140 29.1 144.5 17.1Z%27 fill=%27%234CC9F0%27 fill-opacity=%27.45%27/%3E%3C/svg%3E") repeat-x left top / 160px 40px;
+}
+/* ...и мигающие поверх них: цвета плавно перебираются hue-rotate */
+html[data-theme="newyear"] header.top::after {
+  background: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%2740%27 viewBox=%270 0 160 40%27%3E%3Ccircle cx=%2720%27 cy=%2721.1%27 r=%279%27 fill=%27%23E63946%27 fill-opacity=%27.28%27/%3E%3Crect x=%2718%27 y=%2712.1%27 width=%274%27 height=%275%27 fill=%27%231b2a3d%27/%3E%3Cpath d=%27M15.5 17.1 Q20 29.1 24.5 17.1Z%27 fill=%27%23E63946%27/%3E%3Ccircle cx=%27100%27 cy=%2728.1%27 r=%279%27 fill=%27%233DDC97%27 fill-opacity=%27.28%27/%3E%3Crect x=%2798%27 y=%2719.1%27 width=%274%27 height=%275%27 fill=%27%231b2a3d%27/%3E%3Cpath d=%27M95.5 24.1 Q100 36.1 104.5 24.1Z%27 fill=%27%233DDC97%27/%3E%3C/svg%3E") repeat-x left top / 160px 40px;
+  animation: ny-twinkle-a 2.6s ease-in-out infinite;
+}
+@keyframes ny-twinkle-a {
+  0%, 100% { opacity: 1;   filter: hue-rotate(0deg); }
+  50%      { opacity: .25; filter: hue-rotate(40deg); }
+}
+
+/* Ёлки, подарки и снеговик по нижнему краю */
+html[data-theme="newyear"] body::before {
+  content: "";
+  position: fixed; left: 0; right: 0; bottom: 0; height: 84px;
+  background: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27720%27 height=%2784%27 viewBox=%270 0 720 84%27%3E%3Cpath d=%27M0 84 V70 Q60 56 130 68 T270 66 T420 69 T570 64 T720 70 V84Z%27 fill=%27%23DDEBFA%27/%3E%3Cpath d=%27M0 84 V77 Q90 66 180 76 T360 75 T540 77 T720 76 V84Z%27 fill=%27%23F4F9FF%27/%3E%3Crect x=%2743%27 y=%2770%27 width=%276%27 height=%279%27 fill=%27%236B4223%27/%3E%3Cpath d=%27M46 49.0 L67.7 72.0 L24.3 72.0Z%27 fill=%27%231F7A4A%27/%3E%3Cpath d=%27M46 49.0 L67.7 72.0 L46 72.0Z%27 fill=%27%23176139%27/%3E%3Cpath d=%27M36.5 61.7 Q46 64.4 55.5 61.7 L51.2 57.8 L40.8 57.8Z%27 fill=%27white%27 fill-opacity=%27.85%27/%3E%3Cpath d=%27M46 37.0 L62.1 59.9 L29.9 59.9Z%27 fill=%27%231F7A4A%27/%3E%3Cpath d=%27M46 37.0 L62.1 59.9 L46 59.9Z%27 fill=%27%23176139%27/%3E%3Cpath d=%27M38.9 49.6 Q46 52.4 53.1 49.6 L49.9 45.7 L42.1 45.7Z%27 fill=%27white%27 fill-opacity=%27.85%27/%3E%3Cpath d=%27M46 24.9 L56.4 47.9 L35.6 47.9Z%27 fill=%27%231F7A4A%27/%3E%3Cpath d=%27M46 24.9 L56.4 47.9 L46 47.9Z%27 fill=%27%23176139%27/%3E%3Cpath d=%27M41.4 37.6 Q46 40.3 50.6 37.6 L48.5 33.6 L43.5 33.6Z%27 fill=%27white%27 fill-opacity=%27.85%27/%3E%3Cpath d=%27M46 17.9 l1.9 3.9 4.2 .6 -3 3 .7 4.2 -3.8 -2 -3.8 2 .7 -4.2 -3 -3 4.2 -.6Z%27 fill=%27%23FFD166%27/%3E%3Ccircle cx=%2740%27 cy=%2755.6%27 r=%272.2%27 fill=%27%23E63946%27/%3E%3Ccircle cx=%2753%27 cy=%2744.7%27 r=%272.2%27 fill=%27%23FFD166%27/%3E%3Ccircle cx=%2737%27 cy=%2738.1%27 r=%272.2%27 fill=%27%234CC9F0%27/%3E%3Ccircle cx=%2749%27 cy=%2765.4%27 r=%272.2%27 fill=%27%23FF8FA3%27/%3E%3Ccircle cx=%2756%27 cy=%2733.8%27 r=%272.2%27 fill=%27%23E63946%27/%3E%3Ccircle cx=%2744%27 cy=%2746.9%27 r=%272.2%27 fill=%27%23FFD166%27/%3E%3Crect x=%27109%27 y=%2770%27 width=%276%27 height=%279%27 fill=%27%236B4223%27/%3E%3Cpath d=%27M112 55.6 L127.5 72.0 L96.5 72.0Z%27 fill=%27%2326905A%27/%3E%3Cpath d=%27M112 55.6 L127.5 72.0 L112 72.0Z%27 fill=%27%231D7447%27/%3E%3Cpath d=%27M105.2 64.6 Q112 66.6 118.8 64.6 L115.7 61.8 L108.3 61.8Z%27 fill=%27white%27 fill-opacity=%27.85%27/%3E%3Cpath d=%27M112 47.0 L123.5 63.4 L100.5 63.4Z%27 fill=%27%2326905A%27/%3E%3Cpath d=%27M112 47.0 L123.5 63.4 L112 63.4Z%27 fill=%27%231D7447%27/%3E%3Cpath d=%27M107.0 56.0 Q112 58.0 117.0 56.0 L114.8 53.2 L109.2 53.2Z%27 fill=%27white%27 fill-opacity=%27.85%27/%3E%3Cpath d=%27M112 38.4 L119.4 54.8 L104.6 54.8Z%27 fill=%27%2326905A%27/%3E%3Cpath d=%27M112 38.4 L119.4 54.8 L112 54.8Z%27 fill=%27%231D7447%27/%3E%3Cpath d=%27M108.7 47.4 Q112 49.4 115.3 47.4 L113.8 44.6 L110.2 44.6Z%27 fill=%27white%27 fill-opacity=%27.85%27/%3E%3Cpath d=%27M112 31.4 l1.9 3.9 4.2 .6 -3 3 .7 4.2 -3.8 -2 -3.8 2 .7 -4.2 -3 -3 4.2 -.6Z%27 fill=%27%23FFD166%27/%3E%3Ccircle cx=%27106%27 cy=%2760.3%27 r=%272.2%27 fill=%27%23E63946%27/%3E%3Ccircle cx=%27119%27 cy=%2752.5%27 r=%272.2%27 fill=%27%23FFD166%27/%3E%3Ccircle cx=%27103%27 cy=%2747.8%27 r=%272.2%27 fill=%27%234CC9F0%27/%3E%3Ccircle cx=%27115%27 cy=%2767.3%27 r=%272.2%27 fill=%27%23FF8FA3%27/%3E%3Ccircle cx=%27122%27 cy=%2744.7%27 r=%272.2%27 fill=%27%23E63946%27/%3E%3Ccircle cx=%27110%27 cy=%2754.1%27 r=%272.2%27 fill=%27%23FFD166%27/%3E%3Crect x=%27297%27 y=%2770%27 width=%276%27 height=%279%27 fill=%27%236B4223%27/%3E%3Cpath d=%27M300 51.0 L319.8 72.0 L280.2 72.0Z%27 fill=%27%2326905A%27/%3E%3Cpath d=%27M300 51.0 L319.8 72.0 L300 72.0Z%27 fill=%27%231D7447%27/%3E%3Cpath d=%27M291.3 62.5 Q300 65.1 308.7 62.5 L304.8 59.0 L295.2 59.0Z%27 fill=%27white%27 fill-opacity=%27.85%27/%3E%3Cpath d=%27M300 40.0 L314.7 61.0 L285.3 61.0Z%27 fill=%27%2326905A%27/%3E%3Cpath d=%27M300 40.0 L314.7 61.0 L300 61.0Z%27 fill=%27%231D7447%27/%3E%3Cpath d=%27M293.5 51.5 Q300 54.0 306.5 51.5 L303.5 48.0 L296.5 48.0Z%27 fill=%27white%27 fill-opacity=%27.85%27/%3E%3Cpath d=%27M300 29.0 L309.5 50.0 L290.5 50.0Z%27 fill=%27%2326905A%27/%3E%3Cpath d=%27M300 29.0 L309.5 50.0 L300 50.0Z%27 fill=%27%231D7447%27/%3E%3Cpath d=%27M295.8 40.5 Q300 43.0 304.2 40.5 L302.3 36.9 L297.7 36.9Z%27 fill=%27white%27 fill-opacity=%27.85%27/%3E%3Cpath d=%27M300 22.0 l1.9 3.9 4.2 .6 -3 3 .7 4.2 -3.8 -2 -3.8 2 .7 -4.2 -3 -3 4.2 -.6Z%27 fill=%27%23FFD166%27/%3E%3Ccircle cx=%27294%27 cy=%2757.0%27 r=%272.2%27 fill=%27%23E63946%27/%3E%3Ccircle cx=%27307%27 cy=%2747.0%27 r=%272.2%27 fill=%27%23FFD166%27/%3E%3Ccircle cx=%27291%27 cy=%2741.0%27 r=%272.2%27 fill=%27%234CC9F0%27/%3E%3Ccircle cx=%27303%27 cy=%2766.0%27 r=%272.2%27 fill=%27%23FF8FA3%27/%3E%3Ccircle cx=%27310%27 cy=%2737.1%27 r=%272.2%27 fill=%27%23E63946%27/%3E%3Ccircle cx=%27298%27 cy=%2749.0%27 r=%272.2%27 fill=%27%23FFD166%27/%3E%3Crect x=%27363%27 y=%2770%27 width=%276%27 height=%279%27 fill=%27%236B4223%27/%3E%3Cpath d=%27M366 57.6 L379.6 72.0 L352.4 72.0Z%27 fill=%27%231F7A4A%27/%3E%3Cpath d=%27M366 57.6 L379.6 72.0 L366 72.0Z%27 fill=%27%23176139%27/%3E%3Cpath d=%27M360.0 65.5 Q366 67.2 372.0 65.5 L369.3 63.0 L362.7 63.0Z%27 fill=%27white%27 fill-opacity=%27.85%27/%3E%3Cpath d=%27M366 50.0 L376.1 64.4 L355.9 64.4Z%27 fill=%27%231F7A4A%27/%3E%3Cpath d=%27M366 50.0 L376.1 64.4 L366 64.4Z%27 fill=%27%23176139%27/%3E%3Cpath d=%27M361.6 57.9 Q366 59.7 370.4 57.9 L368.4 55.5 L363.6 55.5Z%27 fill=%27white%27 fill-opacity=%27.85%27/%3E%3Cpath d=%27M366 42.4 L372.5 56.8 L359.5 56.8Z%27 fill=%27%231F7A4A%27/%3E%3Cpath d=%27M366 42.4 L372.5 56.8 L366 56.8Z%27 fill=%27%23176139%27/%3E%3Cpath d=%27M363.1 50.3 Q366 52.1 368.9 50.3 L367.6 47.9 L364.4 47.9Z%27 fill=%27white%27 fill-opacity=%27.85%27/%3E%3Cpath d=%27M366 35.4 l1.9 3.9 4.2 .6 -3 3 .7 4.2 -3.8 -2 -3.8 2 .7 -4.2 -3 -3 4.2 -.6Z%27 fill=%27%23FFD166%27/%3E%3Ccircle cx=%27360%27 cy=%2761.7%27 r=%272.2%27 fill=%27%23E63946%27/%3E%3Ccircle cx=%27373%27 cy=%2754.8%27 r=%272.2%27 fill=%27%23FFD166%27/%3E%3Ccircle cx=%27357%27 cy=%2750.7%27 r=%272.2%27 fill=%27%234CC9F0%27/%3E%3Ccircle cx=%27369%27 cy=%2767.9%27 r=%272.2%27 fill=%27%23FF8FA3%27/%3E%3Ccircle cx=%27376%27 cy=%2748.0%27 r=%272.2%27 fill=%27%23E63946%27/%3E%3Ccircle cx=%27364%27 cy=%2756.2%27 r=%272.2%27 fill=%27%23FFD166%27/%3E%3Crect x=%27557%27 y=%2770%27 width=%276%27 height=%279%27 fill=%27%236B4223%27/%3E%3Cpath d=%27M560 48.4 L582.3 72.0 L537.7 72.0Z%27 fill=%27%231F7A4A%27/%3E%3Cpath d=%27M560 48.4 L582.3 72.0 L560 72.0Z%27 fill=%27%23176139%27/%3E%3Cpath d=%27M550.2 61.4 Q560 64.2 569.8 61.4 L565.4 57.4 L554.6 57.4Z%27 fill=%27white%27 fill-opacity=%27.85%27/%3E%3Cpath d=%27M560 36.0 L576.5 59.6 L543.5 59.6Z%27 fill=%27%231F7A4A%27/%3E%3Cpath d=%27M560 36.0 L576.5 59.6 L560 59.6Z%27 fill=%27%23176139%27/%3E%3Cpath d=%27M552.7 49.0 Q560 51.8 567.3 49.0 L564.0 45.0 L556.0 45.0Z%27 fill=%27white%27 fill-opacity=%27.85%27/%3E%3Cpath d=%27M560 23.6 L570.7 47.2 L549.3 47.2Z%27 fill=%27%231F7A4A%27/%3E%3Cpath d=%27M560 23.6 L570.7 47.2 L560 47.2Z%27 fill=%27%23176139%27/%3E%3Cpath d=%27M555.3 36.6 Q560 39.4 564.7 36.6 L562.6 32.6 L557.4 32.6Z%27 fill=%27white%27 fill-opacity=%27.85%27/%3E%3Cpath d=%27M560 16.6 l1.9 3.9 4.2 .6 -3 3 .7 4.2 -3.8 -2 -3.8 2 .7 -4.2 -3 -3 4.2 -.6Z%27 fill=%27%23FFD166%27/%3E%3Ccircle cx=%27554%27 cy=%2755.2%27 r=%272.2%27 fill=%27%23E63946%27/%3E%3Ccircle cx=%27567%27 cy=%2743.9%27 r=%272.2%27 fill=%27%23FFD166%27/%3E%3Ccircle cx=%27551%27 cy=%2737.2%27 r=%272.2%27 fill=%27%234CC9F0%27/%3E%3Ccircle cx=%27563%27 cy=%2765.3%27 r=%272.2%27 fill=%27%23FF8FA3%27/%3E%3Ccircle cx=%27570%27 cy=%2732.7%27 r=%272.2%27 fill=%27%23E63946%27/%3E%3Ccircle cx=%27558%27 cy=%2746.2%27 r=%272.2%27 fill=%27%23FFD166%27/%3E%3Crect x=%27625%27 y=%2770%27 width=%276%27 height=%279%27 fill=%27%236B4223%27/%3E%3Cpath d=%27M628 56.2 L642.9 72.0 L613.1 72.0Z%27 fill=%27%2326905A%27/%3E%3Cpath d=%27M628 56.2 L642.9 72.0 L628 72.0Z%27 fill=%27%231D7447%27/%3E%3Cpath d=%27M621.5 64.9 Q628 66.8 634.5 64.9 L631.6 62.2 L624.4 62.2Z%27 fill=%27white%27 fill-opacity=%27.85%27/%3E%3Cpath d=%27M628 48.0 L639.0 63.7 L617.0 63.7Z%27 fill=%27%2326905A%27/%3E%3Cpath d=%27M628 48.0 L639.0 63.7 L628 63.7Z%27 fill=%27%231D7447%27/%3E%3Cpath d=%27M623.2 56.6 Q628 58.5 632.8 56.6 L630.6 54.0 L625.4 54.0Z%27 fill=%27white%27 fill-opacity=%27.85%27/%3E%3Cpath d=%27M628 39.7 L635.1 55.5 L620.9 55.5Z%27 fill=%27%2326905A%27/%3E%3Cpath d=%27M628 39.7 L635.1 55.5 L628 55.5Z%27 fill=%27%231D7447%27/%3E%3Cpath d=%27M624.9 48.4 Q628 50.3 631.1 48.4 L629.7 45.7 L626.3 45.7Z%27 fill=%27white%27 fill-opacity=%27.85%27/%3E%3Cpath d=%27M628 32.7 l1.9 3.9 4.2 .6 -3 3 .7 4.2 -3.8 -2 -3.8 2 .7 -4.2 -3 -3 4.2 -.6Z%27 fill=%27%23FFD166%27/%3E%3Ccircle cx=%27622%27 cy=%2760.8%27 r=%272.2%27 fill=%27%23E63946%27/%3E%3Ccircle cx=%27635%27 cy=%2753.3%27 r=%272.2%27 fill=%27%23FFD166%27/%3E%3Ccircle cx=%27619%27 cy=%2748.8%27 r=%272.2%27 fill=%27%234CC9F0%27/%3E%3Ccircle cx=%27631%27 cy=%2767.5%27 r=%272.2%27 fill=%27%23FF8FA3%27/%3E%3Ccircle cx=%27638%27 cy=%2745.8%27 r=%272.2%27 fill=%27%23E63946%27/%3E%3Ccircle cx=%27626%27 cy=%2754.8%27 r=%272.2%27 fill=%27%23FFD166%27/%3E%3Crect x=%27150%27 y=%2766%27 width=%2716%27 height=%2712%27 fill=%27%23E63946%27/%3E%3Crect x=%27156.0%27 y=%2766%27 width=%274%27 height=%2712%27 fill=%27%23FFD166%27/%3E%3Crect x=%27150%27 y=%2770.0%27 width=%2716%27 height=%274%27 fill=%27%23FFD166%27/%3E%3Cpath d=%27M158.0 66 q-9 -9 -10 -2 q0 5 10 2 q10 3 10 -2 q-1 -7 -10 2Z%27 fill=%27%23FFD166%27/%3E%3Crect x=%27170%27 y=%2769%27 width=%2712%27 height=%279%27 fill=%27%234CC9F0%27/%3E%3Crect x=%27174.0%27 y=%2769%27 width=%274%27 height=%279%27 fill=%27%23F4F9FF%27/%3E%3Crect x=%27170%27 y=%2771.5%27 width=%2712%27 height=%274%27 fill=%27%23F4F9FF%27/%3E%3Cpath d=%27M176.0 69 q-9 -9 -10 -2 q0 5 10 2 q10 3 10 -2 q-1 -7 -10 2Z%27 fill=%27%23F4F9FF%27/%3E%3Crect x=%27404%27 y=%2767%27 width=%2715%27 height=%2711%27 fill=%27%233DDC97%27/%3E%3Crect x=%27409.5%27 y=%2767%27 width=%274%27 height=%2711%27 fill=%27%23E63946%27/%3E%3Crect x=%27404%27 y=%2770.5%27 width=%2715%27 height=%274%27 fill=%27%23E63946%27/%3E%3Cpath d=%27M411.5 67 q-9 -9 -10 -2 q0 5 10 2 q10 3 10 -2 q-1 -7 -10 2Z%27 fill=%27%23E63946%27/%3E%3Crect x=%27424%27 y=%2769%27 width=%2712%27 height=%279%27 fill=%27%23FFD166%27/%3E%3Crect x=%27428.0%27 y=%2769%27 width=%274%27 height=%279%27 fill=%27%23E63946%27/%3E%3Crect x=%27424%27 y=%2771.5%27 width=%2712%27 height=%274%27 fill=%27%23E63946%27/%3E%3Cpath d=%27M430.0 69 q-9 -9 -10 -2 q0 5 10 2 q10 3 10 -2 q-1 -7 -10 2Z%27 fill=%27%23E63946%27/%3E%3Ccircle cx=%27240%27 cy=%2766%27 r=%2711%27 fill=%27%23F4F9FF%27/%3E%3Ccircle cx=%27240%27 cy=%2747%27 r=%278.5%27 fill=%27%23F4F9FF%27/%3E%3Ccircle cx=%27237%27 cy=%2745.5%27 r=%271.1%27 fill=%27%2312202f%27/%3E%3Ccircle cx=%27243%27 cy=%2745.5%27 r=%271.1%27 fill=%27%2312202f%27/%3E%3Cpath d=%27M240 48 l8 1.6 -8 1.4Z%27 fill=%27%23FF8A2B%27/%3E%3Crect x=%27233%27 y=%2734%27 width=%2714%27 height=%276%27 fill=%27%231b2a3d%27/%3E%3Crect x=%27235.5%27 y=%2724%27 width=%279%27 height=%2711%27 fill=%27%231b2a3d%27/%3E%3Crect x=%27235.5%27 y=%2731%27 width=%279%27 height=%272.4%27 fill=%27%23E63946%27/%3E%3Cpath d=%27M232 53 h16 v4 h-16Z%27 fill=%27%23E63946%27/%3E%3Crect x=%27232%27 y=%2757%27 width=%274.5%27 height=%279%27 fill=%27%23E63946%27/%3E%3Ccircle cx=%27240%27 cy=%2763%27 r=%271.3%27 fill=%27%2312202f%27/%3E%3Ccircle cx=%27240%27 cy=%2769%27 r=%271.3%27 fill=%27%2312202f%27/%3E%3Cpath d=%27M230 62 l-12 -9 M250 62 l12 -9%27 stroke=%27%236B4223%27 stroke-width=%272%27 stroke-linecap=%27round%27/%3E%3Crect x=%27676%27 y=%2766%27 width=%2716%27 height=%2712%27 fill=%27%23FF8FA3%27/%3E%3Crect x=%27682.0%27 y=%2766%27 width=%274%27 height=%2712%27 fill=%27%23F4F9FF%27/%3E%3Crect x=%27676%27 y=%2770.0%27 width=%2716%27 height=%274%27 fill=%27%23F4F9FF%27/%3E%3Cpath d=%27M684.0 66 q-9 -9 -10 -2 q0 5 10 2 q10 3 10 -2 q-1 -7 -10 2Z%27 fill=%27%23F4F9FF%27/%3E%3Cpath d=%27M0 84 V80 Q120 74 240 80 T480 80 T720 79 V84Z%27 fill=%27%23FFFFFF%27/%3E%3C/svg%3E") repeat-x left bottom / auto 100%;
+  pointer-events: none; z-index: 400;
+  opacity: .97;
+}
+
+/* Настройка «Интерфейс → ёлки и подарки»: Скрыть */
+html[data-theme="newyear"][data-hw-graveyard="off"] body::before { display: none; }
+
+/* Снегопад: два слоя разного размера и скорости. Сдвиг ровно на размер плитки = без рывков */
+html[data-theme="newyear"]::before,
+html[data-theme="newyear"]::after {
+  content: "";
+  position: fixed; inset: 0; pointer-events: none; z-index: 399;
+  background-repeat: repeat;
+  will-change: background-position;
+}
+html[data-theme="newyear"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27360%27 height=%27360%27 viewBox=%270 0 360 360%27%3E%3Ccircle cx=%27116.6%27 cy=%2754.3%27 r=%272.1%27 fill=%27white%27 fill-opacity=%270.52%27/%3E%3Ccircle cx=%27192.9%27 cy=%27131.6%27 r=%271.3%27 fill=%27white%27 fill-opacity=%270.7%27/%3E%3Ccircle cx=%2713.5%27 cy=%27156.1%27 r=%271.3%27 fill=%27white%27 fill-opacity=%270.53%27/%3E%3Ccircle cx=%27152.8%27 cy=%27297.7%27 r=%271.4%27 fill=%27white%27 fill-opacity=%270.59%27/%3E%3Ccircle cx=%27225.9%27 cy=%27341.2%27 r=%272.0%27 fill=%27white%27 fill-opacity=%270.66%27/%3E%3Ccircle cx=%27351.5%27 cy=%2716.8%27 r=%272.4%27 fill=%27white%27 fill-opacity=%270.61%27/%3E%3Ccircle cx=%2751.9%27 cy=%2742.4%27 r=%271.6%27 fill=%27white%27 fill-opacity=%270.83%27/%3E%3Ccircle cx=%2765.1%27 cy=%27209.4%27 r=%272.1%27 fill=%27white%27 fill-opacity=%270.65%27/%3E%3Ccircle cx=%27197.2%27 cy=%2722.6%27 r=%271.3%27 fill=%27white%27 fill-opacity=%270.58%27/%3E%3Ccircle cx=%27244.9%27 cy=%27153.9%27 r=%271.6%27 fill=%27white%27 fill-opacity=%270.73%27/%3E%3Ccircle cx=%27163.1%27 cy=%27107.9%27 r=%272.3%27 fill=%27white%27 fill-opacity=%270.78%27/%3E%3Ccircle cx=%2787.9%27 cy=%27206.8%27 r=%271.9%27 fill=%27white%27 fill-opacity=%270.85%27/%3E%3Ccircle cx=%27262.6%27 cy=%27103.7%27 r=%272.6%27 fill=%27white%27 fill-opacity=%270.54%27/%3E%3Ccircle cx=%27150.5%27 cy=%27272.6%27 r=%271.4%27 fill=%27white%27 fill-opacity=%270.69%27/%3E%3Ccircle cx=%2714.1%27 cy=%27240.6%27 r=%272.3%27 fill=%27white%27 fill-opacity=%270.73%27/%3E%3Ccircle cx=%27315.2%27 cy=%27112.9%27 r=%272.2%27 fill=%27white%27 fill-opacity=%270.74%27/%3E%3Ccircle cx=%27208.8%27 cy=%27164.2%27 r=%272.4%27 fill=%27white%27 fill-opacity=%270.88%27/%3E%3Ccircle cx=%27170.7%27 cy=%27239.1%27 r=%271.3%27 fill=%27white%27 fill-opacity=%270.78%27/%3E%3Ccircle cx=%27233.0%27 cy=%27357.5%27 r=%272.4%27 fill=%27white%27 fill-opacity=%270.61%27/%3E%3Ccircle cx=%27138.9%27 cy=%27240.7%27 r=%271.2%27 fill=%27white%27 fill-opacity=%270.68%27/%3E%3Ccircle cx=%2760.5%27 cy=%2742.2%27 r=%271.3%27 fill=%27white%27 fill-opacity=%270.81%27/%3E%3Ccircle cx=%2746.6%27 cy=%2789.1%27 r=%271.7%27 fill=%27white%27 fill-opacity=%270.85%27/%3E%3Ccircle cx=%2729.0%27 cy=%27161.7%27 r=%272.0%27 fill=%27white%27 fill-opacity=%270.85%27/%3E%3Ccircle cx=%27294.9%27 cy=%27311.0%27 r=%271.6%27 fill=%27white%27 fill-opacity=%270.66%27/%3E%3Ccircle cx=%27129.2%27 cy=%27318.3%27 r=%272.5%27 fill=%27white%27 fill-opacity=%270.56%27/%3E%3Ccircle cx=%2763.4%27 cy=%2783.5%27 r=%271.5%27 fill=%27white%27 fill-opacity=%270.69%27/%3E%3C/svg%3E");
+  background-size: 360px 360px;
+  animation: ny-snow-a 16s linear infinite;
+}
+html[data-theme="newyear"]::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27560%27 height=%27560%27 viewBox=%270 0 560 560%27%3E%3Ccircle cx=%27253.3%27 cy=%27313.5%27 r=%274.0%27 fill=%27white%27 fill-opacity=%270.57%27/%3E%3Ccircle cx=%27284.4%27 cy=%27328.9%27 r=%272.6%27 fill=%27white%27 fill-opacity=%270.59%27/%3E%3Ccircle cx=%27352.7%27 cy=%27444.1%27 r=%272.4%27 fill=%27white%27 fill-opacity=%270.51%27/%3E%3Ccircle cx=%2750.8%27 cy=%27453.4%27 r=%273.6%27 fill=%27white%27 fill-opacity=%270.43%27/%3E%3Ccircle cx=%27550.0%27 cy=%27540.3%27 r=%273.5%27 fill=%27white%27 fill-opacity=%270.62%27/%3E%3Ccircle cx=%2788.2%27 cy=%278.4%27 r=%273.3%27 fill=%27white%27 fill-opacity=%270.43%27/%3E%3Ccircle cx=%27106.5%27 cy=%27135.5%27 r=%272.3%27 fill=%27white%27 fill-opacity=%270.57%27/%3E%3Ccircle cx=%27246.7%27 cy=%27471.8%27 r=%273.2%27 fill=%27white%27 fill-opacity=%270.63%27/%3E%3Ccircle cx=%27279.9%27 cy=%27371.0%27 r=%273.1%27 fill=%27white%27 fill-opacity=%270.51%27/%3E%3Ccircle cx=%27-1.3%27 cy=%27-2.4%27 r=%273.9%27 fill=%27white%27 fill-opacity=%270.65%27/%3E%3Ccircle cx=%27-1.3%27 cy=%27557.6%27 r=%273.9%27 fill=%27white%27 fill-opacity=%270.65%27/%3E%3Ccircle cx=%27558.7%27 cy=%27-2.4%27 r=%273.9%27 fill=%27white%27 fill-opacity=%270.65%27/%3E%3Ccircle cx=%27558.7%27 cy=%27557.6%27 r=%273.9%27 fill=%27white%27 fill-opacity=%270.65%27/%3E%3Ccircle cx=%27176.6%27 cy=%27128.6%27 r=%272.8%27 fill=%27white%27 fill-opacity=%270.44%27/%3E%3Ccircle cx=%27429.1%27 cy=%27224.2%27 r=%273.9%27 fill=%27white%27 fill-opacity=%270.54%27/%3E%3Ccircle cx=%27536.5%27 cy=%27474.5%27 r=%272.2%27 fill=%27white%27 fill-opacity=%270.48%27/%3E%3Ccircle cx=%27509.8%27 cy=%27263.2%27 r=%274.2%27 fill=%27white%27 fill-opacity=%270.55%27/%3E%3Ccircle cx=%2740.9%27 cy=%27352.5%27 r=%273.8%27 fill=%27white%27 fill-opacity=%270.5%27/%3E%3Ccircle cx=%2748.8%27 cy=%27186.2%27 r=%274.1%27 fill=%27white%27 fill-opacity=%270.67%27/%3E%3Ccircle cx=%2766.1%27 cy=%27138.0%27 r=%272.4%27 fill=%27white%27 fill-opacity=%270.43%27/%3E%3Ccircle cx=%27446.3%27 cy=%2799.5%27 r=%273.3%27 fill=%27white%27 fill-opacity=%270.56%27/%3E%3Ccircle cx=%27106.8%27 cy=%27409.9%27 r=%272.5%27 fill=%27white%27 fill-opacity=%270.63%27/%3E%3Ccircle cx=%2765.2%27 cy=%27235.6%27 r=%272.6%27 fill=%27white%27 fill-opacity=%270.5%27/%3E%3Ccircle cx=%27543.7%27 cy=%27449.9%27 r=%272.8%27 fill=%27white%27 fill-opacity=%270.71%27/%3E%3Ccircle cx=%27118.0%27 cy=%27220.8%27 r=%273.9%27 fill=%27white%27 fill-opacity=%270.63%27/%3E%3C/svg%3E");
+  background-size: 560px 560px;
+  opacity: .9;
+  animation: ny-snow-b 28s linear infinite;
+}
+@keyframes ny-snow-a { from { background-position: 0 0; } to { background-position: 120px 360px; } }
+@keyframes ny-snow-b { from { background-position: 0 0; } to { background-position: -140px 560px; } }
+
+/* Мобильные: нижняя навигация занимает низ экрана — ёлки прячем, снег реже */
+@media (max-width: 900px) {
+  html[data-theme="newyear"] body::before { display: none; }
+  html[data-theme="newyear"]::after { display: none; }
+  html[data-theme="newyear"] header.top::before,
+  html[data-theme="newyear"] header.top::after { height: 30px; background-size: 120px 30px; }
+}
+
+/* Уважаем настройку «уменьшить анимацию» и печать */
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="newyear"]::before,
+  html[data-theme="newyear"]::after,
+  html[data-theme="newyear"] header.top::after,
+  html[data-theme="newyear"] .hero h1 span { animation: none; }
+  html[data-theme="newyear"]::before,
+  html[data-theme="newyear"]::after { display: none; }
+}
+@media print {
+  html[data-theme="newyear"]::before,
+  html[data-theme="newyear"]::after,
+  html[data-theme="newyear"] body::before,
+  html[data-theme="newyear"] header.top::before,
+  html[data-theme="newyear"] header.top::after { display: none !important; }
+}
