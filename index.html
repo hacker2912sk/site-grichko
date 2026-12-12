@@ -4353,7 +4353,7 @@ const PF_ID_RE = /^\d{5,25}$/;
 const PF_CATS = { ads:'реклама, ссылки или контакты', sexual:'18+ / порнография', minors:'сексуализация несовершеннолетних', nazi:'нацистская символика', extremism:'экстремизм / терроризм', hate:'ненависть / дискриминация', gore:'жестокость / шок-контент', self_harm:'самоповреждение', illegal:'незаконный контент', other:'запрещённый контент' };
 const pfCatText = arr => (arr || []).map(c => PF_CATS[c] || null).filter(Boolean).join(', ');
 const PF_RARITY = { common:['Обычный',''], rare:['Редкий','pf-r-rare'], epic:['Эпический','pf-r-epic'], legendary:['Легендарный','pf-r-legendary'] };
-const PF_NAMES = { copper:'Медный', silver:'Серебряный', crown:'Золотая корона', crystal:'Легендарный кристалл', veteran:'Ветеран ИСР', mechanic:'Механик', legend:'Легенда сервера', danger:'Опасный тип', winter_badge: "Новый год" };
+const PF_NAMES = { copper:'Медный', silver:'Серебряный', crown:'Золотая корона', crystal:'Легендарный кристалл', veteran:'Ветеран ИСР', mechanic:'Механик', legend:'Легенда сервера', danger:'Опасный тип', winter_badge: "Новогодний ивент 2026-2027" };
 const pfEl = id => document.getElementById(id);
 const pfMk = (tag, cls, text) => { const n = document.createElement(tag); if(cls) n.className = cls; if(text!=null) n.textContent = text; return n; };
 const pfNum = n => Number(n).toLocaleString('ru-RU');
