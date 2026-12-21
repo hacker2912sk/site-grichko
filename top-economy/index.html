@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ИСР — Топ богатых</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1E1D18">
+<link rel="icon" type="image/png" href="../icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Oswald:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #F3F0E6; --paper-2: #EAE6D8; --ink: #171614; --ink-soft: #5A5750;
+  --yellow: #F5C400; --yellow-deep: #B8790A; --steel: #1E1D18; --steel-text: #EAE6D8;
+  --line: #DBD6C6; --line-strong: #171614; --radius: 0px;
+  --gold: #E0A800; --silver: #9CA3AB; --bronze: #B3703A;
+  --font-body: var(--font-ui, 'IBM Plex Sans', sans-serif);
+}
+* { box-sizing: border-box; }
+html { background: var(--steel); scrollbar-width: thin; scrollbar-color: var(--yellow) var(--paper-2); }
+body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; background: var(--paper); color: var(--ink); font-family: var(--font-body); line-height: 1.5; overflow-x: clip; }
+
+.stripe { height: 9px; background: repeating-linear-gradient(135deg, var(--yellow) 0 18px, var(--ink) 18px 36px); flex: none; }
+header.top { background: var(--steel); color: var(--steel-text); height: 64px; padding: 0 24px; flex: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 4px solid var(--yellow); }
+.brand { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; }
+.plate { width: 40px; height: 40px; border: 2px solid var(--yellow); overflow: hidden; flex: none; background: var(--ink); }
+.plate img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.brand .name { font-family: 'Unbounded', sans-serif; font-size: 18px; font-weight: 800; letter-spacing: -.01em; line-height: 1; }
+.brand .sub { font-size: 9.5px; color: var(--yellow); letter-spacing: .12em; margin-top: 3px; }
+.back { font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: .05em; font-size: 12px; font-weight: 500; color: var(--steel-text); border: 1px solid #55534a; padding: 6px 12px; text-decoration: none; white-space: nowrap; margin-right: 230px; }
+.back:hover { border-color: var(--yellow); color: var(--yellow); }
+
+main { flex: 1 0 auto; position: relative; overflow: hidden; }
+main::before { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 40vw; max-width: 480px; background: repeating-linear-gradient(115deg, var(--yellow) 0 3px, transparent 3px 26px); opacity: .2; pointer-events: none; -webkit-mask-image: linear-gradient(to left, black, transparent); mask-image: linear-gradient(to left, black, transparent); }
+.wrap { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: clamp(28px, 5vw, 56px) 20px 64px; }
+
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--yellow-deep); background: var(--paper-2); border: 1px solid var(--line); padding: 5px 10px; margin-bottom: 14px; }
+h1 { font-family: 'Unbounded', sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: -.01em; font-size: clamp(26px, 5.5vw, 46px); line-height: 1.05; margin: 0; }
+h1 span { color: var(--yellow-deep); }
+.lead { color: var(--ink-soft); font-size: 14px; max-width: 520px; margin: 12px 0 28px; }
+
+/* пьедестал */
+.podium { display: grid; grid-template-columns: 1fr 1.12fr 1fr; gap: 12px; align-items: end; margin-bottom: 18px; }
+.pod { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 18px 10px 14px; background: var(--paper-2); border: 1px solid var(--line); border-top: 4px solid var(--c); color: inherit; text-decoration: none; transition: transform .15s, box-shadow .15s; min-width: 0; }
+.pod:hover { transform: translateY(-3px); box-shadow: 0 10px 24px -12px rgba(0,0,0,.45); }
+.pod.p1 { --c: var(--gold); padding-top: 26px; padding-bottom: 20px; }
+.pod.p2 { --c: var(--silver); }
+.pod.p3 { --c: var(--bronze); }
+.pod .medal { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); min-width: 30px; height: 30px; padding: 0 6px; display: grid; place-items: center; background: var(--c); color: var(--ink); font: 700 14px 'Space Mono', monospace; border: 2px solid var(--ink); }
+.ava { border-radius: 50%; object-fit: cover; background: var(--yellow); color: var(--ink); display: grid; place-items: center; font-weight: 700; flex: none; overflow: hidden; }
+.pod .ava { width: 64px; height: 64px; font-size: 26px; border: 3px solid var(--c); margin-top: 6px; }
+.pod.p1 .ava { width: 84px; height: 84px; font-size: 34px; }
+.pod .nm { font-weight: 700; font-size: 15px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pod .sum { font: 800 18px 'Unbounded', sans-serif; color: var(--yellow-deep); }
+.pod.p1 .sum { font-size: 21px; }
+.pod .sub2 { font-size: 11px; color: var(--ink-soft); }
+
+/* список */
+.list { display: grid; gap: 6px; }
+.row { display: grid; grid-template-columns: 44px 40px minmax(0, 1fr) auto auto; align-items: center; gap: 12px; padding: 10px 14px; background: var(--paper-2); border: 1px solid var(--line); border-left: 4px solid transparent; color: inherit; text-decoration: none; transition: border-color .12s, background .12s, transform .12s; }
+.row:hover { border-left-color: var(--yellow); background: color-mix(in srgb, var(--yellow) 12%, var(--paper-2)); transform: translateX(2px); }
+.row.me { border-left-color: var(--yellow-deep); background: color-mix(in srgb, var(--yellow) 28%, var(--paper-2)); }
+.row .rk { font: 700 14px 'Space Mono', monospace; color: var(--ink-soft); text-align: center; }
+.row .ava { width: 40px; height: 40px; font-size: 16px; }
+.row .nm { font-weight: 600; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row .nm small { font: 700 10px 'Space Mono', monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); background: var(--yellow); padding: 1px 5px; margin-left: 8px; vertical-align: 2px; }
+.row .sum { font: 800 15px 'Unbounded', sans-serif; color: var(--yellow-deep); text-align: right; white-space: nowrap; }
+.row .dst { font: 600 10px 'Space Mono', monospace; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-soft); border: 1px solid var(--line); padding: 3px 7px; white-space: nowrap; background: var(--paper); }
+.row .dst.site { color: var(--ink); border-color: var(--yellow-deep); }
+
+.note { margin-top: 22px; font-size: 12px; color: var(--ink-soft); font-family: 'Space Mono', monospace; }
+.state { text-align: center; padding: 48px 16px; background: var(--paper-2); border: 1px solid var(--line); }
+.state h2 { font-family: 'Unbounded', sans-serif; font-size: 18px; text-transform: uppercase; margin: 0 0 8px; }
+.state p { margin: 0 auto 16px; max-width: 420px; color: var(--ink-soft); font-size: 14px; }
+.btn { font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: .05em; font-weight: 600; font-size: 13px; padding: 11px 22px; background: var(--ink); color: var(--yellow); border: 2px solid var(--ink); cursor: pointer; text-decoration: none; display: inline-block; }
+.btn:hover { background: var(--yellow); color: var(--ink); }
+.sk { height: 62px; background: linear-gradient(90deg, var(--paper-2) 25%, color-mix(in srgb, var(--paper) 70%, var(--paper-2)) 50%, var(--paper-2) 75%); background-size: 200% 100%; animation: sh 1.2s linear infinite; border: 1px solid var(--line); }
+@keyframes sh { to { background-position: -200% 0; } }
+
+footer { flex: none; background: var(--steel); color: #B0AC9E; padding: 16px 24px; font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: .06em; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 4px solid var(--yellow); }
+
+@media (max-width: 900px) { .back { margin-right: 60px; } }
+@media (max-width: 640px) {
+  header.top { padding: 0 16px; } .brand .sub { display: none; } .back { margin-right: 56px; }
+  .podium { grid-template-columns: 1fr; gap: 22px; } .pod.p1 { order: -1; }
+  .row { grid-template-columns: 32px 36px minmax(0, 1fr) auto; gap: 10px; padding: 9px 10px; } .row .dst { display: none; }
+  .row .sum { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .sk { animation: none; } .pod, .row { transition: none; } }
+</style>
+<script src="/isr-theme.js?v=1"></script>
+<script src="/isr-gate.js?v=11"></script>
+</head>
+<body>
+<div class="stripe"></div>
+<header class="top">
+  <a class="brand" href="/">
+    <div class="plate"><img src="../icon.png" alt="Логотип ИСР"></div>
+    <div><div class="name">ИСР</div><div class="sub">Индустриальный Сервер Работяг</div></div>
+  </a>
+  <a class="back" href="/">← На сайт</a>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="eyebrow">Экономика · итоговый баланс</div>
+    <h1>Топ <span>богатых</span></h1>
+    <p class="lead">Самые состоятельные участники сервера по итоговому балансу (наличные + банк). Нажмите на участника: откроется его профиль на сайте, а если профиля нет, то профиль в Discord.</p>
+    <div id="out"><div class="list"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div>
+    <div class="note" id="note"></div>
+  </div>
+</main>
+
+<footer>
+  <span>ИСР · Индустриальный Сервер Работяг</span>
+  <span>Топ обновляется раз в пару минут</span>
+</footer>
+
+<script>
+(function () {
+  var out = document.getElementById('out'), note = document.getElementById('note');
+  var started = false;
+  function mk(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function fmt(v) { return Number(v).toLocaleString('ru-RU'); }
+  function clear() { while (out.firstChild) out.removeChild(out.firstChild); }
+
+  function state(title, text, btn) {
+    clear(); var s = mk('div', 'state'); s.appendChild(mk('h2', null, title)); s.appendChild(mk('p', null, text));
+    if (btn) s.appendChild(btn); out.appendChild(s);
+  }
+  function avatar(r, cls) {
+    if (r.avatar && /^[a-zA-Z0-9_]+$/.test(r.avatar)) {
+      var im = document.createElement('img'); im.className = 'ava'; im.alt = ''; im.loading = 'lazy';
+      im.src = 'https://cdn.discordapp.com/avatars/' + r.id + '/' + r.avatar + '.png?size=128';
+      im.onerror = function () { im.replaceWith(mk('span', 'ava', r.name.charAt(0).toUpperCase())); };
+      return im;
+    }
+    return mk('span', 'ava', r.name.charAt(0).toUpperCase());
+  }
+  // есть профиль на сайте -> профиль на сайте, иначе -> профиль Discord
+  function link(a, r) {
+    if (r.profile) { a.href = '/#u/' + r.id; }
+    else { a.href = 'https://discord.com/users/' + r.id; a.target = '_blank'; a.rel = 'noopener'; }
+    return a;
+  }
+
+  function render(d) {
+    var rows = d.rows || [];
+    if (!rows.length) return state('Пока пусто', 'В рейтинге пока никого нет. Загляните позже.');
+    clear();
+    var top3 = rows.slice(0, 3);
+    if (top3.length) {
+      var pod = mk('div', 'podium');
+      [1, 0, 2].forEach(function (i) {                                  // порядок на пьедестале: 2 · 1 · 3
+        var r = top3[i]; if (!r) return;
+        var a = link(mk('a', 'pod p' + (i + 1)), r);
+        a.appendChild(mk('div', 'medal', String(r.rank)));
+        a.appendChild(avatar(r)); a.appendChild(mk('div', 'nm', r.name));
+        a.appendChild(mk('div', 'sum', fmt(r.total)));
+        a.appendChild(mk('div', 'sub2', r.profile ? 'Профиль на сайте' : 'Профиль Discord'));
+        pod.appendChild(a);
+      });
+      out.appendChild(pod);
+    }
+    var list = mk('div', 'list');
+    rows.slice(3).forEach(function (r) {
+      var a = link(mk('a', 'row' + (r.id === d.me ? ' me' : '')), r);
+      a.appendChild(mk('div', 'rk', '#' + r.rank)); a.appendChild(avatar(r));
+      var nm = mk('div', 'nm', r.name); if (r.id === d.me) nm.appendChild(mk('small', null, 'вы'));
+      a.appendChild(nm); a.appendChild(mk('div', 'sum', fmt(r.total)));
+      a.appendChild(mk('div', 'dst' + (r.profile ? ' site' : ''), r.profile ? 'На сайте' : 'Discord'));
+      list.appendChild(a);
+    });
+    out.appendChild(list);
+    var mine = rows.filter(function (r) { return r.id === d.me; })[0];
+    note.textContent = (mine ? 'Вы на ' + mine.rank + ' месте. ' : 'Вас в топе-' + rows.length + ' нет. ') + 'Данные на ' + new Date(d.updated).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }) + '. Участники, скрывшие баланс в профиле, в топ не попадают.';
+  }
+
+  function load(user) {
+    if (started) return; started = true;
+    var G = window.ISRGate;
+    if (!user || !G.token()) {                                         // сайт открыт всем, но топ показываем только вошедшим
+      var b = G.dcButton('Войти через Discord', G.loginUrl());
+      return state('Нужен вход', 'Топ богатых виден только тем, кто вошёл через Discord.', b);
+    }
+    fetch(G.workerUrl + '/api/top', { headers: { Authorization: 'Bearer ' + G.token() } })
+      .then(function (r) {
+        if (r.ok) return r.json().then(render);
+        return r.text().then(function (t) {
+          var code = ''; try { code = JSON.parse(t).error || ''; } catch (e) {}
+          throw { status: r.status, code: code };
+        });
+      })
+      .catch(function (e) {
+        var again = mk('a', 'btn', 'Попробовать снова'); again.href = '';
+        var hint = {
+          404: 'Worker ещё старый: в нём нет /api/top. Задеплойте новый worker.js.',
+          503: 'Worker не может получить рейтинг из UnbelievaBoat: проверьте секрет UNB_TOKEN и что бот UnbelievaBoat добавлен на сервер.',
+          401: 'Сессия устарела. Выйдите и войдите через Discord заново.',
+          403: 'Нет доступа к API.'
+        };
+        var text = e && e.status ? 'Ответ Worker: ' + e.status + (e.code ? ' (' + e.code + ')' : '') + '. ' + (hint[e.status] || '')
+                                 : 'Не удалось связаться с Worker (сеть или CORS). Проверьте ALLOWED_ORIGINS и что Worker запущен.';
+        state('Не удалось загрузить', text, again);
+      });
+  }
+
+  // isr-gate.js скрывает страницу, пока не проверит доступ, затем отправляет событие isr-auth
+  if (window.ISR_USER !== undefined) load(window.ISR_USER);
+  document.addEventListener('isr-auth', function (e) { load(e.detail); });
+})();
+</script>
+</body>
+</html>

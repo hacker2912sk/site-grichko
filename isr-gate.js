@@ -125,16 +125,28 @@
         '#isr-badge .b-txt{display:flex;flex-direction:column;min-width:0;line-height:1.15;text-align:left}' +
         '#isr-badge .b-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-size:13px}' +
         '#isr-badge .b-bal{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px;color:var(--ink-soft,#B9A3C9)}' +
-        '#isr-badge .b-panel{display:none;position:absolute;right:0;top:calc(100% + 8px);width:280px;max-width:calc(100vw - 24px);padding:14px;' +
-        'background:var(--paper-2,#1E1030);border:1px solid var(--line-strong,#5B3A85);border-top:3px solid var(--yellow,#FF7A00);' +
-        'box-shadow:0 10px 30px rgba(0,0,0,.45);border-radius:var(--radius,0)}' +
-        '#isr-badge.open .b-panel{display:block}' +
-        '#isr-badge .b-lbl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft,#B9A3C9);margin:0 0 4px}' +
-        '#isr-badge .b-who{font-weight:700;font-size:15px;word-break:break-word}' +
-        '#isr-badge .b-id{font-size:11px;color:var(--ink-soft,#B9A3C9);margin-bottom:10px}' +
-                                        '#isr-badge .b-out{width:100%;padding:8px;cursor:pointer;border:1px solid var(--line-strong,#5B3A85);background:transparent;color:inherit;font:inherit}' +
-        '#isr-badge .b-out:hover{border-color:var(--yellow,#FF7A00);color:var(--yellow,#FF7A00)}' +
-        '#isr-badge .b-prof{display:block;text-align:center;text-decoration:none;margin-bottom:6px}' +
+        '#isr-badge .b-panel{display:none;position:absolute;right:0;top:calc(100% + 10px);width:310px;max-width:calc(100vw - 24px);overflow:hidden;' +
+        'background:var(--paper-2,#1E1030);border:1px solid var(--line-strong,#5B3A85);border-top:3px solid var(--yellow,#FF7A00);box-shadow:0 18px 44px rgba(0,0,0,.5);border-radius:var(--radius,0)}' +
+        '#isr-badge.open .b-panel{display:block;animation:isrPop .16s ease-out}' +
+        '@keyframes isrPop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}' +
+        '#isr-badge .b-head{display:flex;align-items:center;gap:12px;padding:16px 16px 14px}' +
+        '#isr-badge .b-head .b-ava{width:54px;height:54px;font-size:22px;border:2px solid var(--yellow,#FF7A00)}' +
+        '#isr-badge .b-head-txt{min-width:0}' +
+        '#isr-badge .b-lbl{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft,#B9A3C9);margin:0 0 3px}' +
+        '#isr-badge .b-who{font-weight:700;font-size:16px;line-height:1.2;word-break:break-word}' +
+        '#isr-badge .b-id{margin-top:3px;font-size:11px;color:var(--ink-soft,#B9A3C9);font-family:var(--font-mono,ui-monospace,Consolas,monospace);word-break:break-all}' +
+        '#isr-badge .b-money{margin:0 12px 8px;padding:10px 12px;border:1px solid var(--line-strong,#5B3A85);background:rgba(128,128,128,.10)}' +
+        '#isr-badge .b-money-lbl{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft,#B9A3C9)}' +
+        '#isr-badge .b-money-total{font-weight:800;font-size:22px;line-height:1.15;margin:2px 0 6px;color:var(--yellow-deep,var(--yellow,#FF7A00))}' +
+        '#isr-badge .b-money-row{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--ink-soft,#B9A3C9)}' +
+        '#isr-badge .b-money-row b{color:var(--ink,#F4E9D8);font-weight:600}' +
+        '#isr-badge .b-menu{display:grid;gap:2px;padding:4px 8px 8px}' +
+        '#isr-badge .b-item{display:flex;align-items:center;gap:11px;width:100%;box-sizing:border-box;padding:10px 10px;border:0;background:transparent;color:inherit;text-decoration:none;text-align:left;cursor:pointer;font:600 13px/1.2 var(--font-body,system-ui,sans-serif);border-left:3px solid transparent;border-radius:var(--radius,0)}' +
+        '#isr-badge .b-item:hover,#isr-badge .b-item:focus-visible{background:rgba(128,128,128,.16);border-left-color:var(--yellow,#FF7A00);outline:0}' +
+        '#isr-badge .b-item svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}' +
+        '#isr-badge .b-item .b-arr{margin-left:auto;width:14px;height:14px;opacity:.45}' +
+        '#isr-badge .b-item.b-exit:hover{color:#E5483C;border-left-color:#E5483C}' +
+        '#isr-badge .b-sep{height:1px;margin:4px 6px;background:var(--line-strong,#5B3A85);opacity:.45}' +
         '#isr-badge .b-staff{display:inline-flex;align-items:center;gap:5px;margin-left:6px;font-size:11px;color:var(--yellow,#FF7A00);font-weight:700}' +
         '@media (max-width:900px){#isr-badge .b-txt{display:none}#isr-badge .b-main{padding:3px}}' +
         '@media print{#isr-badge{display:none}}';
@@ -172,24 +184,61 @@
     txt.appendChild(nm); txt.appendChild(mk('span', 'b-bal', 'Итоговый баланс: ' + tot));
     main.appendChild(ava); main.appendChild(txt);
 
-    // выпадающая панель: кто вошёл, профиль, админ-панель, выход
+    // выпадающая панель: шапка с аватаркой, баланс, меню
+    function icon(d, cls) {
+      var NS = 'http://www.w3.org/2000/svg', sv = document.createElementNS(NS, 'svg');
+      sv.setAttribute('viewBox', '0 0 24 24'); sv.setAttribute('aria-hidden', 'true'); if (cls) sv.setAttribute('class', cls);
+      var pt = document.createElementNS(NS, 'path'); pt.setAttribute('d', d); sv.appendChild(pt); return sv;
+    }
+    function item(tag, text, d, extra) {
+      var n = mk(tag, 'b-item' + (extra ? ' ' + extra : ''));
+      n.appendChild(icon(d)); n.appendChild(mk('span', null, text)); n.appendChild(icon('m9 6 6 6-6 6', 'b-arr'));
+      return n;
+    }
+    function avatarEl(px) {                                  // большая копия аватарки для шапки панели
+      if (user.avatar && /^[a-zA-Z0-9_]+$/.test(user.avatar) && /^\d+$/.test(user.id)) {
+        var im = document.createElement('img'); im.className = 'b-ava'; im.alt = '';
+        im.src = 'https://cdn.discordapp.com/avatars/' + user.id + '/' + user.avatar + '.png?size=128';
+        im.onerror = function () { im.replaceWith(mk('span', 'b-ava', name.charAt(0).toUpperCase())); };
+        return im;
+      }
+      return mk('span', 'b-ava', name.charAt(0).toUpperCase());
+    }
+    function fmt(v) { return isFinite(Number(v)) ? Number(v).toLocaleString('ru-RU') : '—'; }
+
     var panel = mk('div', 'b-panel');
-    panel.appendChild(mk('div', 'b-lbl', 'Вы вошли как'));
-    var who = mk('div', 'b-who', name); if (user.staff) { who.appendChild(document.createTextNode(' ')); who.appendChild(staffIcon(16)); } panel.appendChild(who);
-    panel.appendChild(mk('div', 'b-id', 'Discord ID: ' + user.id));
+    var head = mk('div', 'b-head'), ht = mk('div', 'b-head-txt');
+    ht.appendChild(mk('div', 'b-lbl', 'Вы вошли как'));
+    var who = mk('div', 'b-who', name); if (user.staff) { who.appendChild(document.createTextNode(' ')); who.appendChild(staffIcon(16)); }
+    ht.appendChild(who); ht.appendChild(mk('div', 'b-id', 'ID ' + user.id));
+    head.appendChild(avatarEl()); head.appendChild(ht); panel.appendChild(head);
+
+    if (user.balance && isFinite(Number(user.balance.total))) {           // баланс из UnbelievaBoat
+      var money = mk('div', 'b-money');
+      money.appendChild(mk('div', 'b-money-lbl', 'Итоговый баланс'));
+      money.appendChild(mk('div', 'b-money-total', fmt(user.balance.total)));
+      var row = mk('div', 'b-money-row'), c1 = mk('span', null, 'Наличные '), c2 = mk('span', null, 'Банк ');
+      c1.appendChild(mk('b', null, fmt(user.balance.cash))); c2.appendChild(mk('b', null, fmt(user.balance.bank)));
+      row.appendChild(c1); row.appendChild(c2); money.appendChild(row); panel.appendChild(money);
+    }
+
+    var menu = mk('div', 'b-menu');
+    function closeAfter(n) { n.addEventListener('click', function () { el.classList.remove('open'); }); return n; }
     if (/^\d+$/.test(user.id)) {
-      var prof = mk('a', 'b-out b-prof', 'Мой профиль'); prof.href = '#u/' + user.id;
-      prof.addEventListener('click', function () { el.classList.remove('open'); });
-      panel.appendChild(prof);
+      var prof = item('a', 'Мой профиль', 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z'); prof.href = '/#u/' + user.id;
+      menu.appendChild(closeAfter(prof));
     }
+    var top = item('a', 'Топ богатых', 'M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3'); top.href = '/top-economy';
+    menu.appendChild(closeAfter(top));
     if (user.staff) {
-      var adm = mk('a', 'b-out b-prof', 'Админ-панель'); adm.href = '#admin';
-      adm.addEventListener('click', function () { el.classList.remove('open'); });
-      panel.appendChild(adm);
+      var adm = item('a', 'Админ-панель', 'M12 3 4 6v5c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6l-8-3Z'); adm.href = '/#admin';
+      menu.appendChild(closeAfter(adm));
     }
-    var out = mk('button', 'b-out', 'Выйти'); out.type = 'button';
+    menu.appendChild(mk('div', 'b-sep'));
+    var out = item('button', 'Выйти', 'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9', 'b-exit'); out.type = 'button';
     out.onclick = function () { window.ISRGate.logout(); };
-    panel.appendChild(out);
+    menu.appendChild(out);
+    panel.appendChild(menu);
 
     main.onclick = function (e) { e.stopPropagation(); el.classList.toggle('open'); };
     if (!window.__isrBadgeClose) {

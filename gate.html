@@ -21,18 +21,20 @@
   --steel: #1E1D18;
   --steel-2: #2B2A23;
   --line: #DBD6C6;
+  --line-strong: #171614;
+  --font-body: var(--font-ui, 'IBM Plex Sans', sans-serif);
   --steel-text: #EAE6D8;
   --danger: #B3261E;
   --ok: #2E7D32;
 }
 * { box-sizing: border-box; }
-html { scrollbar-width: thin; scrollbar-color: var(--yellow) var(--paper-2); }
+html { scrollbar-width: thin; scrollbar-color: var(--yellow) var(--paper-2); background: var(--steel); }   /* фон под подвалом тёмный: даже при перерасчёте высоты светлой полосы не будет */
 body {
   margin: 0; min-height: 100vh; min-height: 100dvh;
   display: flex; flex-direction: column;
   background: var(--paper); color: var(--ink);
-  font-family: 'IBM Plex Sans', sans-serif; line-height: 1.5;
-  position: relative; overflow-x: hidden;
+  font-family: var(--font-ui, 'IBM Plex Sans', sans-serif); line-height: 1.5;
+  position: relative; overflow-x: clip;
 }
 
 /* ===== ПОЛОСА + ШАПКА (как на основной странице) ===== */
@@ -46,7 +48,7 @@ header.top {
 .brand { display: flex; align-items: center; gap: 12px; }
 .plate { width: 40px; height: 40px; border: 2px solid var(--yellow); overflow: hidden; flex: none; background: var(--ink); }
 .plate img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.brand-text .name { font-size: 18px; font-weight: 600; line-height: 1; }
+.brand-text .name { font-family: 'Unbounded', sans-serif; font-size: 18px; font-weight: 800; letter-spacing: -.01em; line-height: 1; }
 .brand-text .sub { font-size: 9.5px; color: var(--yellow); letter-spacing: .12em; margin-top: 3px; }
 .top-tag {
   font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: .05em;
@@ -55,7 +57,7 @@ header.top {
 }
 
 /* ===== ГЛАВНЫЙ БЛОК ===== */
-main { flex: 1 0 auto; position: relative; display: flex; align-items: center; }
+main { flex: 1 0 auto; position: relative; display: flex; align-items: center; overflow: hidden; }   /* водяной знак и полосы не вылезают за main и не растягивают страницу */
 main::before {                       /* диагональные полосы справа, как в hero */
   content: ""; position: absolute; top: 0; right: 0; bottom: 0;
   width: 46vw; max-width: 520px;
@@ -108,6 +110,8 @@ p.lead { font-size: 15px; color: var(--ink-soft); max-width: 520px; margin: 16px
 .btn-primary:hover { color: var(--ink); }
 .btn-primary:hover::before { transform: translateY(0); }
 .btn.off { opacity: .4; pointer-events: none; }
+.guest-link { font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: .05em; font-weight: 600; font-size: 13px; color: var(--ink-soft); text-decoration: none; border-bottom: 2px solid var(--line); padding: 4px 2px; }
+.guest-link:hover { color: var(--ink); border-color: var(--yellow-deep); }
 .btn svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
 
 /* ===== ЧТО НУЖНО ДЛЯ ВХОДА ===== */
@@ -142,6 +146,21 @@ p.lead { font-size: 15px; color: var(--ink-soft); max-width: 520px; margin: 16px
 .need li.bad::before { content: "✕"; background: var(--danger); color: #fff; }
 .need li.bad { color: var(--danger); font-weight: 600; }
 
+
+/* ===== КАРТОЧКА БЛОКИРОВКИ ===== */
+.ban { max-width: 520px; margin: 0 0 24px; background: var(--paper-2); border: 1px solid var(--line); border-left: 4px solid var(--danger); }
+.ban[hidden] { display: none; }
+.ban dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; }
+.ban dt, .ban dd { margin: 0; padding: 11px 16px; border-bottom: 1px solid var(--line); }
+.ban dt { font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: .08em; font-size: 12px; font-weight: 600; color: var(--ink-soft); padding-right: 24px; }
+.ban dd { font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
+.ban dd.big { color: var(--danger); }
+.ban dd small { display: block; font-weight: 400; font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
+.ban .hint { grid-column: 1 / -1; padding: 12px 16px; font-size: 13px; color: var(--ink-soft); line-height: 1.55; }
+.ban .hint b { color: var(--ink); font-weight: 600; }
+.ban dt:nth-last-of-type(1), .ban dd:nth-last-of-type(1) { border-bottom: 0; }
+@media (max-width: 640px) { .ban dl { grid-template-columns: 1fr; } .ban dt { padding: 10px 16px 0; border-bottom: 0; } .ban dd { padding: 2px 16px 10px; } }
+
 /* ===== ПОДВАЛ ===== */
 footer {
   flex: none; background: var(--steel); color: #B0AC9E;
@@ -159,7 +178,8 @@ footer {
 }
 @media (prefers-reduced-motion: reduce) { .eyebrow .dot { animation: none; } .btn, .btn::before { transition: none; } }
 </style>
-<script src="isr-gate.js?v=10" data-page="gate"></script>
+<script src="/isr-theme.js?v=1"></script>
+<script src="isr-gate.js?v=11" data-page="gate"></script>
 </head>
 <body>
 <div class="stripe"></div>
@@ -179,11 +199,13 @@ footer {
     <div class="eyebrow"><span class="dot"></span><span id="eyebrow">Проходная · нужен вход</span></div>
     <h1 id="title">Доступ <span>ограничен</span></h1>
     <p class="lead" id="text">Чтобы открыть сайт, войдите через Discord. Сейчас сайт открыт только для стаффа сервера.</p>
+    <div class="ban" id="ban" hidden></div>
     <div class="cta-row">
       <a class="dc-btn full" id="login" href="#">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
         <span id="loginText">Войти через Discord</span>
       </a>
+      <a class="guest-link" id="guest" href="/" hidden>Продолжить без входа</a>
     </div>
 
     <div class="need" id="need">
@@ -209,7 +231,7 @@ footer {
     not_member:     ['Вас нет на сервере', 'Вы вошли в Discord, но не состоите на сервере ИСР. Вступите на сервер и попробуйте снова.', 1, 'Проходная · отказано', ['ok', 'bad', ''], 1],
     no_role:        ['Сайт закрыт', 'Сейчас сайт закрыт и открыт только для ролей с особым доступом. Вы вошли в аккаунт, но такой роли у вас нет. Если считаете, что это ошибка, обратитесь к администрации.', 1, 'Проходная · отказано', ['ok', 'ok', 'bad'], 1],
     no_member_role: ['Нужна роль участника', 'Чтобы войти в аккаунт на сайте, нужна роль участника на сервере ИСР. Получите её на сервере и попробуйте снова.', 1, 'Проходная · отказано', ['ok', 'ok', 'bad'], 1],
-    banned:         ['Доступ закрыт', 'Ваш аккаунт заблокирован администрацией сайта. Если считаете, что это ошибка, обратитесь к администрации сервера.', 1, 'Проходная · блокировка', ['bad', '', ''], 1],
+    banned:         ['Доступ закрыт', 'Администрация сайта заблокировала ваш аккаунт.', 1, 'Проходная · блокировка', ['bad', '', ''], 1],
     cancelled:      ['Вход отменён', 'Вы отказались от авторизации через Discord. Чтобы открыть сайт, войдите ещё раз.', 1, 'Проходная · вход отменён', ['', '', ''], 0],
     error:          ['Не удалось войти', 'Что-то пошло не так при обращении к Discord. Попробуйте ещё раз немного позже.', 1, 'Проходная · ошибка', ['', '', ''], 1],
     unavailable:    ['Сервер входа недоступен', 'Не удалось связаться с сервером проверки доступа. Попробуйте позже.', 1, 'Проходная · нет связи', ['', '', ''], 1],
@@ -230,14 +252,54 @@ footer {
     ['s1', 's2', 's3'].forEach(function (id, i) { document.getElementById(id).className = st[i] || ''; });
   }
 
+
+  function plural(n, f) { var a = Math.abs(n) % 100, b = a % 10; return f[a > 10 && a < 20 ? 2 : b > 1 && b < 5 ? 1 : b === 1 ? 0 : 2]; }
+  function leftText(ms) {                                            // «2 дня 3 часа», «15 минут»
+    var min = Math.max(1, Math.round(ms / 60000)), d = Math.floor(min / 1440), h = Math.floor(min % 1440 / 60), mi = min % 60, out = [];
+    if (d) out.push(d + ' ' + plural(d, ['день', 'дня', 'дней']));
+    if (h && d < 7) out.push(h + ' ' + plural(h, ['час', 'часа', 'часов']));
+    if (!d && mi) out.push(mi + ' ' + plural(mi, ['минута', 'минуты', 'минут']));
+    return out.join(' ');
+  }
+  function showBan(why, until) {
+    var box = document.getElementById('ban'), dl = document.createElement('dl');
+    function row(label, value, sub, big) {
+      var dt = document.createElement('dt'), dd = document.createElement('dd');
+      dt.textContent = label; dd.textContent = value; if (big) dd.className = 'big';
+      if (sub) { var sm = document.createElement('small'); sm.textContent = sub; dd.appendChild(sm); }
+      dl.appendChild(dt); dl.appendChild(dd); return dd;
+    }
+    row('Причина', why || 'Не указана');
+    var left = null;
+    if (until > 0) {
+      var dt = new Date(until).toLocaleString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+      left = row('Срок', 'До ' + dt, '', 0);
+      var tick = function () {
+        var ms = until - Date.now();
+        left.textContent = 'До ' + dt;
+        var sm = document.createElement('small');
+        sm.textContent = ms > 0 ? 'Осталось: ' + leftText(ms) : 'Срок уже истёк. Нажмите «Проверить снова».';
+        left.appendChild(sm);
+      };
+      tick(); setInterval(tick, 30000);
+    } else row('Срок', 'Бессрочно', '', 1);
+    var hint = document.createElement('div'); hint.className = 'hint';
+    var b1 = document.createElement('b'); b1.textContent = 'Считаете, что это ошибка? ';
+    var b2 = document.createElement('b'); b2.textContent = 'Бан уже сняли? ';
+    hint.appendChild(b1); hint.appendChild(document.createTextNode('Напишите администрации сервера в Discord. '));
+    hint.appendChild(document.createElement('br'));
+    hint.appendChild(b2); hint.appendChild(document.createTextNode('Подождите около минуты и нажмите «Проверить снова»: изменения доходят до сайта не сразу.'));
+    dl.appendChild(hint); box.appendChild(dl); box.hidden = false;
+  }
+
   var reason = new URLSearchParams(location.search).get('reason');
   var m = MSG[reason];
   if (m) {
     setTitle(m[0]); p.textContent = m[1]; eb.textContent = m[3]; setSteps(m[4]);
-    if (reason === 'banned') {                                       // причина и срок бана (приходят из Worker; textContent, поэтому подстановка безопасна)
-      var q = new URLSearchParams(location.search), why = (q.get('why') || '').slice(0, 200), until = Number(q.get('until'));
-      p.textContent = m[1] + (why ? ' Причина: ' + why + '.' : ' Причина не указана.') + (until > 0 ? ' Блокировка действует до ' + new Date(until).toLocaleString('ru-RU') + '.' : ' Срок блокировки: бессрочно.')
-        + ' Если бан уже сняли, подождите около минуты и нажмите «Проверить снова»: изменения доходят до сайта не мгновенно.';
+    if (reason === 'banned') {                                       // причина и срок бана приходят из Worker; всё выводится через textContent, подстановка безопасна
+      var q = new URLSearchParams(location.search), why = (q.get('why') || '').trim().slice(0, 200), until = Number(q.get('until'));
+      p.textContent = m[1];
+      showBan(why, until);
       bt.textContent = 'Проверить снова';
     }
     if (m[5]) document.body.classList.add('err');
@@ -247,8 +309,14 @@ footer {
   if (reason === 'cancelled' || reason === 'error') bt.textContent = 'Попробовать снова';
 
   var G = window.ISRGate;
-  // если вход отключён в json/accessFILE, пускаем на сайт сразу
-  G.loadAccess().then(function (open) { if (open) location.replace('/'); });
+  // Сайт открыт всем (accessFILE: enabled=false).
+  // Раньше gate сразу уводил на «/» и причина отказа (бан, нет роли) мигала на долю секунды.
+  // Теперь: если есть reason, остаёмся на странице и показываем причину, а на сайт можно пройти кнопкой «Продолжить без входа».
+  G.loadAccess().then(function (open) {
+    if (!open) return;
+    if (reason) document.getElementById('guest').hidden = false;
+    else location.replace('/');
+  });
 
   if (!G.configured) {
     var n = MSG.not_configured;
@@ -258,8 +326,13 @@ footer {
   b.href = G.loginUrl();
   if (reason === 'unavailable') { bt.textContent = 'Обновить страницу'; b.href = '/'; b.classList.add('noicon'); }
 
-  // уже вошли и всё действует — отправляем на сайт (кроме случая показа отказа)
-  if (!reason) G.check().then(function (r) { if (r.user) location.replace('/'); }).catch(function () {});
+  // Пришли без причины, но уже вошли: на сайт отправляем, только если доступ действительно есть.
+  // Раньше тут проверялся лишь токен, а роль не проверялась: человек без роли улетал на «/», его возвращало обратно, и страница моргала.
+  if (!reason) G.evaluate().then(function (res) {
+    var allowed = res.open || (res.user && !res.reason);
+    if (allowed) location.replace('/');
+    else if (res.reason && res.reason !== 'not_configured') location.replace('/gate.html?reason=' + res.reason + (res.detail ? '&why=' + encodeURIComponent(String(res.detail).slice(0, 200)) : '') + (res.until ? '&until=' + Number(res.until) : ''));
+  }).catch(function () {});
 })();
 </script>
 </body>
